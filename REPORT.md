@@ -1,6 +1,9 @@
 # CareerMatch project report
 
-Course: CMPSC 445, Applied Machine Learning  
+Course: CMPSC 445, Applied Machine Learning in Data Science  
+Institution: Penn State Behrend  
+Instructor: Dr. Meng Su  
+Semester: Fall 2026  
 Author: Wai Soon Tee  
 Project repository: `https://github.com/dragonhuntr/careermatch`
 
@@ -59,7 +62,7 @@ Raw files take 643.5 MB on disk. Processed files in `data/` and saved artifacts 
 
 ### Legal obligations and privacy
 
-1. LinkedIn Job Postings uses a CC BY-SA 4.0 license on Kaggle. Because the original text came from LinkedIn pages, we restrict use to non-commercial coursework, credit the Kaggle publisher, and do not redistribute raw CSVs.
+1. LinkedIn Job Postings uses a CC BY-SA 4.0 license on Kaggle. Because the original text came from LinkedIn pages, I restrict use to non-commercial coursework, credit the Kaggle publisher, and do not redistribute raw CSVs.
 2. Resume Dataset uses a CC0 Public Domain license.
 3. Live PDF uploads in the Flask app are read into a `BytesIO` buffer in memory, parsed with `pypdf`, stripped of contact details, scored, and discarded. No uploaded file is written to disk.
 
@@ -130,8 +133,8 @@ Preprocessing runs in `scripts/02_preprocess.py` and `src/text_utils.py`. Offlin
 
 ### Data cleaning and outlier removal
 
-1. Resumes: we dropped rows with missing text or labels and removed 3 duplicate or near-empty rows under 10 cleaned words, leaving 2,481 resumes. Median word count dropped from 745 raw words to 494 cleaned words.
-2. Job postings: we dropped 7 rows missing a title or description, removed 16,015 duplicate descriptions, and removed 191 postings under 20 cleaned words, leaving 107,636 unique jobs.
+1. Resumes: I dropped rows with missing text or labels and removed 3 duplicate or near-empty rows under 10 cleaned words, leaving 2,481 resumes. Median word count dropped from 745 raw words to 494 cleaned words.
+2. Job postings: I dropped 7 rows missing a title or description, removed 16,015 duplicate descriptions, and removed 191 postings under 20 cleaned words, leaving 107,636 unique jobs.
 
 ### Handling missing values
 
@@ -143,7 +146,7 @@ Preprocessing runs in `scripts/02_preprocess.py` and `src/text_utils.py`. Offlin
 
 ### Feature selection
 
-We excluded `ID`, `Resume_html`, `normalized_salary`, `views`, `applies`, `sponsored`, `fips`, and `zip_code` from modeling because they are identifiers, duplicates, mostly missing, or unrelated to candidate-role fit.
+I excluded `ID`, `Resume_html`, `normalized_salary`, `views`, `applies`, `sponsored`, `fips`, and `zip_code` from modeling because they are identifiers, duplicates, mostly missing, or unrelated to candidate-role fit.
 
 ### Feature transformations and aggregation
 
@@ -402,9 +405,9 @@ CareerMatch achieved all four proposal goals. Linear SVM reached 73.7% accuracy 
 
 Four engineering changes were made between the proposal and the final implementation:
 
-1. Expanded skill extraction beyond software engineering. Proposal examples focused on Python and SQL. Because the Resume Dataset spans 24 fields, we expanded `SKILL_PHRASES` to 104 canonical skills across healthcare, finance, accounting, HR, legal, engineering, design, and trades, matching skills on 99.4% of resumes.
-2. Validated hybrid ranking against pure cosine matching. We combined TF-IDF cosine similarity with skill overlap and calibrated Linear SVM probabilities, measured a 13.4-point gain in MRR@5, and added a live toggle in the web app to compare both modes directly.
-3. Addressed class imbalance explicitly. We tuned `class_weight="balanced"` on validation Macro-F1 and generated per-class F1 plots to show both top-performing classes and rare-class errors.
+1. Expanded skill extraction beyond software engineering. Proposal examples focused on Python and SQL. Because the Resume Dataset spans 24 fields, I expanded `SKILL_PHRASES` to 104 canonical skills across healthcare, finance, accounting, HR, legal, engineering, design, and trades, matching skills on 99.4% of resumes.
+2. Validated hybrid ranking against pure cosine matching. I combined TF-IDF cosine similarity with skill overlap and calibrated Linear SVM probabilities, measured a 13.4-point gain in MRR@5, and added a live toggle in the web app to compare both modes directly.
+3. Addressed class imbalance explicitly. I tuned `class_weight="balanced"` on validation Macro-F1 and generated per-class F1 plots to show both top-performing classes and rare-class errors.
 4. Enforced in-memory PDF privacy. Uploaded PDFs parse through `pypdf` on `io.BytesIO` streams and pass through `strip_pii()` before TF-IDF feature extraction.
 
 ### Acknowledgment

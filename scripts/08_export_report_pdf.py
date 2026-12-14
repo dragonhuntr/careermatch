@@ -155,9 +155,10 @@ def md_to_html(md_text: str) -> str:
             continue
 
         # Metadata lines at top of document (ending with two spaces)
-        if stripped.startswith(("Course:", "Author:", "Project repository:")):
+        meta_prefixes = ("Course:", "Institution:", "Instructor:", "Semester:", "Author:", "Project repository:")
+        if stripped.startswith(meta_prefixes):
             meta_lines: list[str] = []
-            while i < n and lines[i].strip().startswith(("Course:", "Author:", "Project repository:")):
+            while i < n and lines[i].strip().startswith(meta_prefixes):
                 meta_lines.append(f"<div>{_inline(lines[i].strip())}</div>")
                 i += 1
             out.append(f'<div class="meta-box">{"".join(meta_lines)}</div>')
