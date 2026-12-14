@@ -3,7 +3,6 @@ numpy
 scikit-learn
 nltk
 matplotlib
-seaborn
 flask
 pypdf
 kagglehub

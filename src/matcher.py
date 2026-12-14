@@ -27,6 +27,23 @@ class CareerMatcher:
     def __init__(self, artifacts_dir: Path = ARTIFACTS_DIR) -> None:
         """Load trained TF-IDF vectorizers, classifiers, sparse job matrix, and metadata."""
         self.artifacts_dir = artifacts_dir
+        required = (
+            "classifier_vectorizer.joblib",
+            "all_classifiers.joblib",
+            "ranker_vectorizer.joblib",
+            "job_tfidf_matrix.npz",
+            "jobs_index.csv",
+        )
+        missing = [f for f in required if not (artifacts_dir / f).exists()]
+        if missing:
+            raise FileNotFoundError(
+                f"Missing trained model artifacts in {artifacts_dir}: {', '.join(missing)}.\n"
+                "Run the pipeline first:\n"
+                "  python scripts/01_download_data.py\n"
+                "  python scripts/02_preprocess.py\n"
+                "  python scripts/03_train_and_eval.py\n"
+                "  python scripts/04_make_charts.py"
+            )
 
         # Load supervised classification artifacts (20k TF-IDF features + 4 trained models)
         self.clf_vectorizer = joblib.load(artifacts_dir / "classifier_vectorizer.joblib")
