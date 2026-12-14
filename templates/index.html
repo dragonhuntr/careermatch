@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4F46E5" />
+  <title>CareerMatch</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='mercor.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='overrides.css') }}" />
+</head>
+<body>
+  <div id="root">
+    <div class="app-shell">
+      <!-- SIMPLE 2-ITEM RAIL -->
+      <aside class="sidebar">
+        <a href="#demo" class="sidebar-brand" title="CareerMatch" data-nav="demo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="#4F46E5"/>
+            <path d="M8 19V9l6 5 6-5v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <button type="button" class="nav-item active" data-nav="demo">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          Demo
+        </button>
+
+        <button type="button" class="nav-item" data-nav="results">
+          <span class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </span>
+          Results
+        </button>
+
+        <div class="sidebar-spacer"></div>
+        <div class="avatar-btn" title="CMPSC 445">CM</div>
+      </aside>
+
+      <main class="main">
+        <!-- VIEW 1: SIMPLE LIVE DEMO -->
+        <section id="view-demo" class="view-section active">
+          <div class="page wide">
+            <div class="page-head">
+              <div>
+                <h1>CareerMatch</h1>
+                <p>Upload a resume to predict your career field, match against {{ "{:,}".format(data_stats.jobs.clean_count) }} LinkedIn jobs, and see missing skills.</p>
+              </div>
+            </div>
+
+            <!-- 1-ROW SIMPLE CONTROLS -->
+            <div class="demo-bar">
+              <div class="demo-bar-left">
+                <label class="btn btn-indigo" for="resume-pdf" style="cursor:pointer;">
+                  Upload PDF resume
+                  <input type="file" id="resume-pdf" accept=".pdf" hidden />
+                </label>
+
+                <button type="button" class="btn btn-outline" id="toggle-paste-btn">Paste text</button>
+
+                <span class="demo-bar-label">Or pick sample:</span>
+                {% for sample in demo_resumes[:4] %}
+                <button type="button" class="btn btn-outline btn-sm sample-btn" data-sample-idx="{{ loop.index0 }}">
+                  {{ 'IT' if sample.category == 'INFORMATION-TECHNOLOGY' else sample.label }}
+                </button>
+                {% endfor %}
+              </div>
+
+              <div class="tabs" id="mode-tabs" style="margin:0;border:0;">
+                <button type="button" class="tab active" data-rank-mode="hybrid" style="padding:6px 12px;">Hybrid ML</button>
+                <button type="button" class="tab" data-rank-mode="cosine" style="padding:6px 12px;">Baseline (Cosine)</button>
+              </div>
+            </div>
+
+            <!-- OPTIONAL PASTE TEXT BOX (HIDDEN UNTIL CLICKED) -->
+            <div class="paste-box hidden" id="paste-box">
+              <form id="paste-form" class="field" style="margin:0;">
+                <label for="resume-text">Paste resume text</label>
+                <textarea id="resume-text" rows="4" placeholder="Paste any resume text here..."></textarea>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+                  <button type="button" class="btn btn-ghost btn-sm" id="close-paste-btn">Close</button>
+                  <button type="submit" class="btn btn-primary btn-sm" id="submit-btn">Match resume</button>
+                </div>
+              </form>
+            </div>
+
+            <div id="error-banner" class="inline-error hidden"></div>
+
+            <!-- 3 PLAIN-ENGLISH SUMMARY NUMBERS -->
+            <div class="stats-3">
+              <div class="stat">
+                <div class="label">Predicted career field</div>
+                <div class="value" id="kpi-field">Loading</div>
+                <div class="stat-sub" id="kpi-field-sub">Linear SVM classifier</div>
+              </div>
+              <div class="stat">
+                <div class="label">Skills found on resume</div>
+                <div class="value" id="kpi-skills">Loading</div>
+                <div class="stat-sub" id="kpi-skills-sub"></div>
+              </div>
+              <div class="stat">
+                <div class="label">Top missing skill to learn</div>
+                <div class="value" id="kpi-gap">Loading</div>
+                <div class="stat-sub" id="kpi-speed"></div>
+              </div>
+            </div>
+
+            <!-- TOP 5 JOBS (LEFT) + WHY IT MATCHED (RIGHT) -->
+            <div class="explore-layout with-detail">
+              <div class="listing-grid" id="matches-list"></div>
+              <aside class="detail-panel" id="detail-panel"></aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MODEL RESULTS & CHARTS -->
+        <section id="view-results" class="view-section">
+          <div class="page wide">
+            <div class="page-head">
+              <div>
+                <h1>Model results</h1>
+                <p>Held-out test set ({{ data_stats.resumes.split_counts.test }} unseen resumes across 24 categories) and ranking over {{ "{:,}".format(eval_report.ranking.indexed_jobs) }} LinkedIn jobs.</p>
+              </div>
+              <button type="button" class="btn btn-outline" data-nav="demo">Back to demo</button>
+            </div>
+
+            <div class="panel">
+              <h3>Classifier comparison (held-out test set)</h3>
+              <p class="hint">Linear SVM beat the Naive Bayes baseline by 16.4 percentage points in Macro-F1. Hybrid ranking improved MRR@5 from 48.9% to 62.3%.</p>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Test Accuracy</th>
+                    <th>Test Macro-F1</th>
+                    <th>5-Fold CV Macro-F1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for name, m in eval_report.classification.models.items() %}
+                  <tr>
+                    <td>
+                      <strong>{{ name }}</strong>
+                      {% if name == eval_report.classification.best_model_name %}
+                      <span class="status-pill applied" style="margin-left:6px;">Winner</span>
+                      {% elif name == "Naive Bayes" %}
+                      <span class="status-pill" style="margin-left:6px;">Baseline</span>
+                      {% endif %}
+                    </td>
+                    <td class="amount">{{ "%.1f"|format(m.test_accuracy * 100) }}%</td>
+                    <td class="amount">{{ "%.1f"|format(m.test_macro_f1 * 100) }}%</td>
+                    <td class="amount">{{ "%.1f"|format(m.cv_macro_f1_mean * 100) }}%</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="charts-grid">
+              <figure class="chart-panel">
+                <img src="/charts/03_model_comparison.png" alt="Model comparison" />
+                <figcaption>Model Comparison</figcaption>
+              </figure>
+              <figure class="chart-panel">
+                <img src="/charts/06_ranking_and_interpretability.png" alt="Ranking quality" />
+                <figcaption>Hybrid vs. Pure Cosine Ranking</figcaption>
+              </figure>
+              <figure class="chart-panel">
+                <img src="/charts/05_per_class_f1.png" alt="Per-category F1" />
+                <figcaption>Per-Category Test F1</figcaption>
+              </figure>
+              <figure class="chart-panel">
+                <img src="/charts/04_confusion_matrix.png" alt="Confusion matrix" />
+                <figcaption>Confusion Matrix (24 Categories)</figcaption>
+              </figure>
+              <figure class="chart-panel">
+                <img src="/charts/01_eda_resume_categories.png" alt="Resume categories" />
+                <figcaption>Resume Dataset Distribution</figcaption>
+              </figure>
+              <figure class="chart-panel">
+                <img src="/charts/02_eda_jobs_cleaning_and_skills.png" alt="LinkedIn jobs EDA" />
+                <figcaption>LinkedIn Cleaning Funnel &amp; Top Skills</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    window.DEMO_RESUMES = {{ demo_resumes | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

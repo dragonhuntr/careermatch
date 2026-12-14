@@ -1,0 +1,114 @@
+{
+  "resumes": {
+    "raw_count": 2484,
+    "clean_count": 2481,
+    "dropped_count": 3,
+    "num_categories": 24,
+    "category_counts": {
+      "INFORMATION-TECHNOLOGY": 120,
+      "BUSINESS-DEVELOPMENT": 119,
+      "ADVOCATE": 118,
+      "CHEF": 118,
+      "ENGINEERING": 118,
+      "ACCOUNTANT": 118,
+      "FITNESS": 117,
+      "FINANCE": 117,
+      "SALES": 116,
+      "AVIATION": 116,
+      "HEALTHCARE": 115,
+      "CONSULTANT": 115,
+      "BANKING": 115,
+      "CONSTRUCTION": 112,
+      "PUBLIC-RELATIONS": 111,
+      "HR": 110,
+      "DESIGNER": 107,
+      "ARTS": 103,
+      "TEACHER": 102,
+      "APPAREL": 97,
+      "DIGITAL-MEDIA": 96,
+      "AGRICULTURE": 63,
+      "AUTOMOBILE": 36,
+      "BPO": 22
+    },
+    "split_counts": {
+      "train": 1736,
+      "val": 372,
+      "test": 373
+    },
+    "median_raw_words": 757,
+    "median_clean_words": 553,
+    "median_skills_per_resume": 7.0,
+    "example_before_after": {
+      "category": "HR",
+      "raw_snippet": "HR ADMINISTRATOR/MARKETING ASSOCIATE\n\nHR ADMINISTRATOR       Summary     Dedicated Customer Service Manager with 15+ years of experience in Hospitality and Customer Service Management.   Respected builder and leader of customer-focused teams; strives",
+      "clean_snippet": "hr administrator marketing associate hr administrator summary dedicated customer service manager 15+ year experience hospitality customer service management respected builder leader customer focused team strives instill shared enthusiastic commitment customer",
+      "extracted_skills": [
+        "Account Management",
+        "Accounting",
+        "Budgeting & Forecasting",
+        "Customer Service",
+        "Data Analysis",
+        "Employee Relations",
+        "Leadership",
+        "Medical Billing & Coding",
+        "Payroll",
+        "Public Relations",
+        "Statistics"
+      ]
+    }
+  },
+  "jobs": {
+    "raw_count": 123849,
+    "duplicates_removed": 16015,
+    "short_or_null_removed": 198,
+    "clean_count": 107636,
+    "missing_salary_pct": 70.87,
+    "missing_experience_pct": 23.75,
+    "experience_counts": {
+      "Mid-Senior level": 36095,
+      "Entry level": 30159,
+      "Not Specified": 26946,
+      "Associate": 8716,
+      "Director": 3325,
+      "Internship": 1290,
+      "Executive": 1105
+    },
+    "work_mode_counts": {
+      "On-site / Hybrid": 94748,
+      "Remote": 12888
+    },
+    "work_type_counts": {
+      "Full-time": 86507,
+      "Contract": 11187,
+      "Part-time": 7260,
+      "Temporary": 970,
+      "Internship": 864,
+      "Volunteer": 463
+    },
+    "top_20_skills": {
+      "Communication": 52339,
+      "Employee Relations": 27084,
+      "Leadership": 26922,
+      "Customer Service": 20543,
+      "Microsoft Office": 16805,
+      "Excel": 15885,
+      "Recruiting": 15533,
+      "Patient Care": 14966,
+      "Fitness / Coaching": 11378,
+      "Nursing (RN/LPN)": 10038,
+      "Project Management": 9241,
+      "Supply Chain & Logistics": 9197,
+      "Accounting": 8577,
+      "Compliance / Labor Law": 7429,
+      "IT Support": 6749,
+      "CPR / BLS": 6258,
+      "Lean / Six Sigma": 6103,
+      "Agile / Scrum": 5984,
+      "Pharmacy / Lab": 5691,
+      "Auditing": 5218
+    },
+    "median_clean_words": 327,
+    "pct_jobs_with_extracted_skills": 94.7,
+    "processing_seconds": 55.1
+  }
+}

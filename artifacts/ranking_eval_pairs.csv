@@ -1,0 +1,241 @@
+resume_id,true_category,rank,job_title,company,industry,match_score,auto_relevant,matched_skills,missing_skills
+22465498,ACCOUNTANT,1,Senior Staff Accountant,Tandym Group,Accounting,57.2,True,Accounting,
+22465498,ACCOUNTANT,2,Staff Accountant,Miramont Behavioral Health,Hospitals and Health Care,56.7,True,Accounting,
+22465498,ACCOUNTANT,3,Staff Accountant - Part Time,Cincinnati Works,Civic and Social Organizations,55.1,True,"Accounting, Auditing, Budgeting & Forecasting, Payroll",
+22465498,ACCOUNTANT,4,Accountant,HB Staffing,Staffing and Recruiting,54.6,True,"Accounting, Auditing, Budgeting & Forecasting",GAAP
+22465498,ACCOUNTANT,5,Staff Accountant,Turn2Partners,Accounting,54.3,True,Accounting,
+30361788,ACCOUNTANT,1,Senior Staff Accountant,Tandym Group,Accounting,67.9,True,Accounting,
+30361788,ACCOUNTANT,2,Staff Accountant,Fuse3 Solutions,Staffing and Recruiting,66.3,True,Accounting,
+30361788,ACCOUNTANT,3,Staff Accountant,Fuse3 Solutions,Staffing and Recruiting,66.3,True,Accounting,
+30361788,ACCOUNTANT,4,Staff Accountant,Miramont Behavioral Health,Hospitals and Health Care,64.4,True,Accounting,
+30361788,ACCOUNTANT,5,Staff Accountant,Social Capital Resources,Financial Services,64.1,True,Accounting,
+42164460,ADVOCATE,1,Customer Service Representative,HomeServices Insurance,Insurance,54.9,False,"Communication, Customer Service, Risk Management",
+42164460,ADVOCATE,2,Personal Lines Assistant Account Manager,"CPS, Inc.",Staffing and Recruiting,54.0,False,Account Management,
+42164460,ADVOCATE,3,Personal Lines Insurance Account Executive,Prime Coverage Corp.,Insurance,53.3,False,"Communication, Customer Service",
+42164460,ADVOCATE,4,Personal Lines Account Manager - GDW,Correll Insurance Group,Insurance,51.7,False,"Customer Service, Risk Management",
+42164460,ADVOCATE,5,Personal Lines Client Service Associate,The Jonus Group,"Banking, Financial Services, Insurance",51.4,False,"Account Management, Customer Service",
+15313140,ADVOCATE,1,Medical Social Worker,Children's Nebraska,"Health and Human Services, Hospitals and Health Care, Public Health",35.1,False,Onboarding & Training,"Communication, EHR / EMR, Leadership, Nursing (RN/LPN), Patient Care"
+15313140,ADVOCATE,2,Clinician Neurofeedback Lead,Fort Bend Women’s Center,Individual and Family Services,34.7,False,,"Communication, Excel, Leadership, Microsoft Office, Networking, Patient Care"
+15313140,ADVOCATE,3,Mental Health Specialist,Driscoll Children's Hospital,Hospitals and Health Care,34.5,False,,"Customer Service, Patient Care"
+15313140,ADVOCATE,4,Interventionist Supervisor - FFT Adaptation,The New York Foundling,Individual and Family Services,33.7,False,Onboarding & Training,"Communication, EHR / EMR, Excel, Leadership, Microsoft Office, Patient Care"
+15313140,ADVOCATE,5,"Federal Contracts Group - Victim Advocate, AFMRA Victim Advocate, AFMRA","TalentBurst, an Inc 5000 company",Staffing and Recruiting,32.7,True,,Patient Care
+15603319,AGRICULTURE,1,Biological Scientist,USDA Animal and Plant Health Inspection Service (APHIS),Government Administration,65.0,False,"Leadership, Statistics",
+15603319,AGRICULTURE,2,Assistant Grower R&D,Costa Farms,Horticulture,58.5,True,Microsoft Office,
+15603319,AGRICULTURE,3,Research Assistant,Randstad USA,"Biotechnology Research, Medical Equipment Manufacturing, Public Health",56.9,False,"Data Analysis, Pharmacy / Lab",
+15603319,AGRICULTURE,4,Research Assistant,Flexi Solutions LLC,Software Development,56.9,False,"Communication, Data Analysis, Pharmacy / Lab",
+15603319,AGRICULTURE,5,Research Assistant,Insight Global,"Hospitals and Health Care, Research Services",56.8,False,Pharmacy / Lab,
+17640785,AGRICULTURE,1,"Assistant Vice President, Veterans Programs ",University of Maryland Global Campus,Military and International Affairs,51.8,False,"Excel, Leadership, Microsoft Office, Recruiting",
+17640785,AGRICULTURE,2,Director of Master’s Student Services,George Mason University,Higher Education,44.9,False,"Communication, Leadership",
+17640785,AGRICULTURE,3,Research Specialist - Natural Sciences- Shimamura Lab,University of Illinois Chicago,Higher Education,44.8,False,Pharmacy / Lab,
+17640785,AGRICULTURE,4,Computing Librarian,George Mason University,Higher Education,44.5,False,Communication,
+17640785,AGRICULTURE,5,Senior Assistant Dean of Development - University of the Pacific,Another Source,Higher Education,43.0,False,"Communication, Leadership, Recruiting",
+43852883,APPAREL,1,Bookkeeper,National LED,Manufacturing,55.9,False,"Accounting, Microsoft Office, Payroll",
+43852883,APPAREL,2,Bookkeeper (Southern California),Talent Focus Executive Search and Consulting,"Consumer Services, Retail, Wellness and Fitness Services",51.3,True,"Accounting, Excel, Microsoft Office, Payroll, QuickBooks",CPA
+43852883,APPAREL,3,Consulting Staff Accountant,Outsourced Recruitment Services,Business Consulting and Services,51.1,False,"Accounting, Payroll",
+43852883,APPAREL,4,Finance Administrator,Team 360 Staffing,"Financial Services, Staffing and Recruiting",50.9,False,"Accounting, Excel, Recruiting",
+43852883,APPAREL,5,Bookkeeper/Accountant,"Elite Placement Group, LLC","Engineering Services, Staffing and Recruiting",50.8,False,"Accounting, Microsoft Office, Payroll, QuickBooks",
+25543217,APPAREL,1,Senior Director of Real Estate Finance,The Mom Project,"Technology, Information and Internet",50.9,False,"Accounting, Banking & Lending, Payroll, Tax Preparation",
+25543217,APPAREL,2,Senior Consultant,Profectus,Business Consulting and Services,50.1,False,"Accounting, QuickBooks",
+25543217,APPAREL,3,AP/AR Specialist,"Abacus Group, LLC",Real Estate,49.7,False,Accounting,
+25543217,APPAREL,4,Bookkeeper/Accountant,"Elite Placement Group, LLC","Engineering Services, Staffing and Recruiting",47.5,False,"Accounting, Microsoft Office, Payroll, QuickBooks",
+25543217,APPAREL,5,Bookkeeper,De Novo HRConsulting,Human Resources,47.3,False,"Accounting, Customer Service, Payroll, QuickBooks, Tax Preparation",
+39608848,ARTS,1,Director of Advancement,"La Plaza, Inc.",Non-profit Organizations,52.5,False,"Accounting, Microsoft Office, Public Relations","Communication, Excel, Leadership"
+39608848,ARTS,2,Marketing Coordinator,WTA Architects,Architecture and Planning,49.0,False,"Adobe Creative Suite, Business Development, Digital Marketing, Public Relations","Communication, Social Media"
+39608848,ARTS,3,Event Coordinator,"Refuge of Hope Ministries, Canton",Non-profit Organizations,48.8,False,"Customer Service, Microsoft Office",Communication
+39608848,ARTS,4,Public Relations Manager,Kip Hunter Marketing,Advertising Services,47.5,False,Public Relations,Communication
+39608848,ARTS,5,Marketing & Public Relations Business Partner,Burns & McDonnell,Construction,47.3,True,"Digital Marketing, Microsoft Office, Public Relations, Salesforce / CRM","Communication, Leadership, Project Management"
+17033567,ARTS,1,Fitness Specialist,SMART Golf & Fitness Instruction,Wellness and Fitness Services,43.6,False,Fitness / Coaching,
+17033567,ARTS,2,Private Fitness Instructor,The Line Method,Wellness and Fitness Services,33.1,True,Fitness / Coaching,Communication
+17033567,ARTS,3,Fitness Assistant - Full Time,"La Posada Green Valley, AZ",Wellness and Fitness Services,32.2,False,Fitness / Coaching,Excel
+17033567,ARTS,4,Osteogenic Loading Coach,OsteoStrong,"Health, Wellness & Fitness",31.5,False,"Fitness / Coaching, Medical Billing & Coding","Communication, Customer Service"
+17033567,ARTS,5,Adventure Coach,Inn at Cape Kiwanda,Hospitality,29.1,False,Fitness / Coaching,"Culinary / Food Safety, Employee Relations"
+91515108,AUTOMOBILE,1,Customer Service Representative,HomeServices Insurance,Insurance,42.9,False,"Communication, Customer Service, Risk Management",
+91515108,AUTOMOBILE,2,Call Center Supervisor - Hotel Reservations,Golden Nugget Las Vegas,Hospitality,42.4,False,"Communication, Customer Service, Leadership",
+91515108,AUTOMOBILE,3,"Supervisor, Residential Retention (Sardis Rd)",Spectrum,Telecommunications,42.2,False,"Communication, Customer Service",
+91515108,AUTOMOBILE,4,Senior Claims Consultant,Vertisystem,Business Consulting and Services,42.0,False,Communication,
+91515108,AUTOMOBILE,5,Senior Product Manager - Specialty Risk,Orion180,Insurance,41.9,False,"Communication, Risk Management",
+32109048,AUTOMOBILE,1,"Claims Trainee, Property Damage",Plymouth Rock Assurance,Insurance,62.1,False,"Customer Service, Microsoft Office",
+32109048,AUTOMOBILE,2,Claims Examiner,TEKsystems,IT Services and IT Consulting,58.3,False,Customer Service,
+32109048,AUTOMOBILE,3,Experienced Auto Adjuster (Non-Injury),USAA,Financial Services,57.5,True,Customer Service,"Communication, Employee Relations, Fitness / Coaching, Sales & Negotiation"
+32109048,AUTOMOBILE,4,Experienced Auto Adjuster (Non-Injury),USAA,Financial Services,57.4,True,Customer Service,"Communication, Employee Relations, Fitness / Coaching, Sales & Negotiation"
+32109048,AUTOMOBILE,5,Sr. Auto Adjuster(Non-Injury),USAA,Financial Services,56.2,True,Customer Service,"Communication, Employee Relations, Fitness / Coaching, Sales & Negotiation"
+12239749,AVIATION,1,"Leadership Training Program Coach-Hohenfels, Germany",V2X Inc,Defense and Space Manufacturing,47.2,False,"Aviation / Maintenance, Excel, Leadership, Microsoft Office",
+12239749,AVIATION,2,Lead Transportation Material Expediter,"Goldbelt Integrated Logistics Services, LLC",IT Services and IT Consulting,46.6,False,"Leadership, Supply Chain & Logistics",
+12239749,AVIATION,3,Airframe and Powerplant Mechanic,Metrea,Defense and Space Manufacturing,46.6,True,"Aviation / Maintenance, Microsoft Office",
+12239749,AVIATION,4,Disposal Specialist,"Goldbelt Integrated Logistics Services, LLC",IT Services and IT Consulting,46.3,False,Supply Chain & Logistics,
+12239749,AVIATION,5,Warehouse Specialist - Palmdale,"Goldbelt Integrated Logistics Services, LLC",IT Services and IT Consulting,46.2,False,Supply Chain & Logistics,
+12192507,AVIATION,1,Flight Instructor,Splendid Aviation,General,62.6,True,"Aviation / Maintenance, Communication",
+12192507,AVIATION,2,ABX Dispatcher/Flight Operations Officer,"ABX Air, Inc.",Airlines and Aviation,57.9,True,Aviation / Maintenance,
+12192507,AVIATION,3,XU - Cabin Appearance Agent,GAT Airline Ground Support,Airlines and Aviation,56.1,True,Aviation / Maintenance,
+12192507,AVIATION,4,"Principal, Pilot",L3Harris Technologies,Defense and Space Manufacturing,55.2,True,Aviation / Maintenance,
+12192507,AVIATION,5,DL - Cargo Agent,GAT Airline Ground Support,Airlines and Aviation,54.8,True,Aviation / Maintenance,
+89049979,BANKING,1,Junior KYC / AML Analyst,ApTask,"Banking, Financial Services, Investment Banking",55.8,True,Microsoft Office,
+89049979,BANKING,2,"Associate Attorney, Labor & Employment - 1789877",RightWorks,Staffing and Recruiting,54.4,False,Employee Relations,
+89049979,BANKING,3,Litigation Attorney - Hybrid,"Marks, O'Neill, O'Brien, Doherty & Kelly, P.C.","Law Practice, Legal Services",52.1,False,"Compliance / Labor Law, Excel, Legal Research, Microsoft Office",
+89049979,BANKING,4,Litigation Paralegal - Arbitration/Investigations,Lexitas Legal Talent Outsourcing,Law Practice,51.8,False,"Legal Research, Microsoft Office",
+89049979,BANKING,5,Litigation Attorney - Hybrid (NYC & Westchester),"Marks, O'Neill, O'Brien, Doherty & Kelly, P.C.","Law Practice, Legal Services",51.7,False,"Compliance / Labor Law, Excel, Legal Research, Microsoft Office",
+39247950,BANKING,1,Software Engineer,CNA Search,Information Services,62.8,False,".NET, C#, SQL",
+39247950,BANKING,2,Dotnet Developer,TEKGENCE INC,IT Services and IT Consulting,59.2,False,".NET, C#, SQL",
+39247950,BANKING,3,Senior Software Engineer,CNA Search,Information Services,57.3,False,".NET, Angular, Azure, C#, HTML/CSS, JavaScript",QA Testing
+39247950,BANKING,4,C# SQL Developer,Tech Mahindra,IT Services and IT Consulting,57.3,False,".NET, Azure, C#, SQL",
+39247950,BANKING,5,Dotnet Developer,Genoa Employment Solutions,"Advertising Services, IT Services and IT Consulting, Motor Vehicle Manufacturing",57.0,False,".NET, C#, SQL",
+11183737,BPO,1,ASST MANAGER - FOOD HALL,Hard Rock Hotel & Casino Bristol,Gambling Facilities and Casinos,48.3,False,Culinary / Food Safety,
+11183737,BPO,2,Kitchen Supervisor (Pastry Lead),CSM Corporation,Real Estate,45.2,False,"Communication, Culinary / Food Safety, Supply Chain & Logistics",Employee Relations
+11183737,BPO,3,Fast Food General Manager,Surestone Group,Restaurants,44.6,False,"Communication, Culinary / Food Safety, Customer Service",
+11183737,BPO,4,General Manager,Chick-fil-A Restaurants,Restaurants,44.4,False,"Communication, Culinary / Food Safety, Customer Service",
+11183737,BPO,5,Banquet Manager - InterContinental San Antonio Riverwalk (Hotel Opening),IHG Hotels & Resorts,Hospitality,43.5,False,"Communication, Culinary / Food Safety",
+27710853,BPO,1,Director- Strategic Operations,Lockton,Insurance,43.6,True,"Account Management, Leadership, Recruiting",
+27710853,BPO,2,Sr. Sales Executive - Cross Industry Salesforce/Adobe Business Development,Accenture,Business Consulting and Services,39.8,False,"Account Management, Business Development, Leadership, Recruiting, Sales & Negotiation","Digital Marketing, Employee Relations, Salesforce / CRM"
+27710853,BPO,3,Sr. Client Manager,OpenText,"IT Services and IT Consulting, Software Development",39.4,False,"Budgeting & Forecasting, Business Development, Leadership, Recruiting","Communication, Project Management"
+27710853,BPO,4,Director-Delivery,Virtusa,IT Services and IT Consulting,38.6,False,"Account Management, Business Development, Leadership",Customer Service
+27710853,BPO,5,Regional IFM Director,JLL,Real Estate,38.5,False,"Budgeting & Forecasting, Leadership, Recruiting","Accounting, Project Management, Strategic Planning"
+22765255,BUSINESS-DEVELOPMENT,1,Continuous Improvement Manager,DSJ Global,"Industrial Machinery Manufacturing, Machinery Manufacturing, Manufacturing",46.4,False,Lean / Six Sigma,
+22765255,BUSINESS-DEVELOPMENT,2,Continuous Improvement Specialist,Global Recruiters of Bentonville (GRN),"Aviation and Aerospace Component Manufacturing, Defense and Space Manufacturing, Manufacturing",44.8,False,"Leadership, Lean / Six Sigma",
+22765255,BUSINESS-DEVELOPMENT,3,"Sr Manager, Manufacturing",Imperative Care,Medical Equipment Manufacturing,44.7,False,"Communication, Leadership, Lean / Six Sigma, Project Management, Strategic Planning",
+22765255,BUSINESS-DEVELOPMENT,4,Senior Marketing Manager,The Goodyear Tire & Rubber Company,Motor Vehicle Manufacturing,44.0,False,"Communication, Leadership",
+22765255,BUSINESS-DEVELOPMENT,5,Process Engineering Manager,ChemSource Recruiting,Plastics Manufacturing,43.8,False,"Leadership, Lean / Six Sigma",
+27375577,BUSINESS-DEVELOPMENT,1,Experienced Business Development Representative,Fountayn,"Technology, Information and Internet",45.7,True,"Business Development, Patient Care",
+27375577,BUSINESS-DEVELOPMENT,2,Growth Officer,Medix™,"Hospitals and Health Care, Pharmaceutical Manufacturing, Research Services",40.1,True,Patient Care,"Account Management, Strategic Planning"
+27375577,BUSINESS-DEVELOPMENT,3,Director of Business Development,Sidekick Health,Software Development,39.6,True,"Business Development, Patient Care, Salesforce / CRM",Fitness / Coaching
+27375577,BUSINESS-DEVELOPMENT,4,Business Development Representative,Rain,Financial Services,38.7,True,"Business Development, Salesforce / CRM",Communication
+27375577,BUSINESS-DEVELOPMENT,5,Market Leader-Life Sciences,Synergy Interactive,IT Services and IT Consulting,37.5,False,"Data Analysis, Patient Care","Communication, Leadership"
+74522938,CHEF,1,Sous Chef,DO & CO AG,Hospitality,79.7,True,Culinary / Food Safety,
+74522938,CHEF,2,Banquet Sous Chef,EOS Hospitality,Hospitality,76.3,True,Culinary / Food Safety,
+74522938,CHEF,3,Executive Chef,HI Hospitality Group,Hospitality,74.8,True,Culinary / Food Safety,
+74522938,CHEF,4,SOUS CHEF - ASIAN CUISINE,Hard Rock Casino Rockford,Gambling Facilities and Casinos,74.3,True,"Budgeting & Forecasting, Culinary / Food Safety",
+74522938,CHEF,5,Sous Chef,Lafayette Hospitality,Restaurants,73.8,True,Culinary / Food Safety,
+25953797,CHEF,1,Executive Chef,HI Hospitality Group,Hospitality,69.0,True,Culinary / Food Safety,
+25953797,CHEF,2,Line Cook,Wegmans Food Markets,Retail,63.4,True,Culinary / Food Safety,
+25953797,CHEF,3,Restaurant Chef,ilani,Gambling Facilities and Casinos,62.4,True,Culinary / Food Safety,
+25953797,CHEF,4,Culinary Internship - Three Leaf Catering (Temporary),University of Notre Dame,Higher Education,60.8,True,Culinary / Food Safety,
+25953797,CHEF,5,Sous Chef,DO & CO AG,Hospitality,60.8,True,Culinary / Food Safety,
+26091595,CONSTRUCTION,1,Telecom Fiber Survey Engineer,W3Global,Telecommunications,62.5,False,"AutoCAD / CAD, Electrical Engineering","Communication, Employee Relations"
+26091595,CONSTRUCTION,2,Fiber Optic Technician,Primary Services,"Telecommunications, Utilities",57.9,False,,Excel
+26091595,CONSTRUCTION,3,Construction Planner I,TekWissen ®,Telecommunications,56.3,True,Construction Management,
+26091595,CONSTRUCTION,4,"OSP Fielder - Minneapolis, MN",Pearce Services,Telecommunications,55.9,True,"AutoCAD / CAD, OSHA / Safety","Communication, Employee Relations, Excel"
+26091595,CONSTRUCTION,5,OSP Design Engineer,StratusIQ,Telecommunications,55.6,False,"AutoCAD / CAD, Project Management","C++, Communication, Python, SQL"
+11650031,CONSTRUCTION,1,"Carpenter/Painter, Colonie Center - Full Time",Macy's,"IT Services and IT Consulting, Retail, Retail Apparel and Fashion",40.9,True,"Customer Service, Leadership",
+11650031,CONSTRUCTION,2,Maintenance Technician (Part-time),Associa,Real Estate,38.3,False,Customer Service,"Communication, OSHA / Safety"
+11650031,CONSTRUCTION,3,Cleaner,Cushman & Wakefield,Real Estate,36.7,False,Customer Service,"Budgeting & Forecasting, Communication, Microsoft Office"
+11650031,CONSTRUCTION,4,Field Technician (Tom's River and Cherry Hill area),RSM Facility Solutions,Facilities Services,36.7,True,Customer Service,Communication
+11650031,CONSTRUCTION,5,Service Technician,Crown Residential,Real Estate,36.6,False,Customer Service,Mechanical Engineering
+14346702,CONSULTANT,1,Shelter Team Member with emphasis in Customer Care,Cheyenne Animal Shelter,Non-profit Organizations,49.8,False,"Communication, Customer Service, Microsoft Office",
+14346702,CONSULTANT,2,Referral Receptionist,Florida Health Care Plans,Hospitals and Health Care,42.7,False,"Communication, Microsoft Office",
+14346702,CONSULTANT,3,Youth Support Specialist - 2pm-11pm,Children's Square USA,Individual and Family Services,41.5,False,"CPR / BLS, Communication",
+14346702,CONSULTANT,4,Data_Entry Clerk Part time,SAFRICAS INTERNATIONAL,Wholesale,39.7,False,"Communication, Customer Service, Microsoft Office",
+14346702,CONSULTANT,5,Domestic Violence Shelter Advocate- Greater New Haven,BHcare,Mental Health Care,39.4,False,"Communication, Microsoft Office",
+14517953,CONSULTANT,1,Actuarial Consultant,Agilis,Financial Services,46.6,True,"Excel, Microsoft Office, Project Management",Communication
+14517953,CONSULTANT,2,Lead Client Service Consultant,CBIZ,"Business Consulting and Services, Financial Services, Insurance and Employee Benefit Funds",44.9,True,"Accounting, Employee Relations, Excel, HRIS / Workday, Microsoft Office","Communication, Fitness / Coaching, Leadership, Payroll"
+14517953,CONSULTANT,3,Lead Implementation Consultant II,MetLife,Insurance,44.2,True,"Employee Relations, Excel, Microsoft Office, Project Management","Communication, Leadership"
+14517953,CONSULTANT,4,Director of Global Treasury,Driscoll's,"Farming, Food and Beverage Manufacturing, International Trade and Development",42.2,False,"Accounting, Budgeting & Forecasting, Employee Relations, Excel, Financial Analysis, Microsoft Office",Supply Chain & Logistics
+14517953,CONSULTANT,5,Retirement Plan Investments - Portfolio Manager,Bank of America,Banking,41.2,False,"Accounting, Budgeting & Forecasting, Employee Relations, Excel, Microsoft Office","Auditing, Tableau"
+18979238,DESIGNER,1,Roadway Engineer/Roadway Designer,CyberCoders,Staffing and Recruiting,45.2,True,Civil / Structural,
+18979238,DESIGNER,2,Civil Engineering Project Manager,Wallace Design Collective,"Architecture and Planning, Civil Engineering",40.6,True,Civil / Structural,
+18979238,DESIGNER,3,Civil Engineer,gpac,Civil Engineering,40.3,False,Civil / Structural,
+18979238,DESIGNER,4,Civil Engineer,City of South Haven,Government Relations Services,40.2,False,"Civil / Structural, Excel",
+18979238,DESIGNER,5,Graphic Artist,Look Walls & Interiors,Design Services,39.1,True,"Excel, Microsoft Office","Adobe Creative Suite, Communication"
+67582956,DESIGNER,1,Highway Designer,H&H,Civil Engineering,58.5,True,"Communication, Project Management",
+67582956,DESIGNER,2,Construction Engineer,H&H,Civil Engineering,57.3,False,"Civil / Structural, OSHA / Safety, Project Management",
+67582956,DESIGNER,3,Transportation Civil Engineer/Transportation Engineer 1 - (District 6) 20058476,Ohio Department of Transportation,Government Administration,57.3,False,"Civil / Structural, Excel, Project Management",Employee Relations
+67582956,DESIGNER,4,Highway Engineer - 1767769,RightWorks,IT Services and IT Consulting,55.5,False,"AutoCAD / CAD, Communication, OSHA / Safety",
+67582956,DESIGNER,5,Senior Civil-Transportation Engineer,Equiliem,"Civil Engineering, Engineering Services",54.6,False,"AutoCAD / CAD, Civil / Structural, Communication, Excel, Microsoft Office",
+11005406,DIGITAL-MEDIA,1,System Engineer,InterDent Service Corporation,Hospitals and Health Care,70.9,False,"AWS, Azure, IT Support, Networking, SQL",Patient Care
+11005406,DIGITAL-MEDIA,2,Systems Administrator,"Network Architects, LLC",Information Technology & Services,68.2,False,"AWS, Azure, Cybersecurity, IT Support, Networking",
+11005406,DIGITAL-MEDIA,3,System Administrator,E Ink Corporation,Research Services,64.3,False,"AWS, Azure, Cybersecurity, IT Support, Networking","Communication, Supply Chain & Logistics"
+11005406,DIGITAL-MEDIA,4,Infrastructure Engineer,"RedRiver Systems, LLC",Hospitals and Health Care,62.8,False,"IT Support, Networking",Supply Chain & Logistics
+11005406,DIGITAL-MEDIA,5,System and Network Administrator (MSP),Bowman Williams,IT Services and IT Consulting,62.6,False,"Azure, Cybersecurity, IT Support, Networking",
+18927233,DIGITAL-MEDIA,1,Digital Marketing Executive,"Baytech Recovery, Inc",IT Services and IT Consulting,64.4,True,"Digital Marketing, Social Media",
+18927233,DIGITAL-MEDIA,2,Digital Marketing Coordinator,Anblicks,IT Services and IT Consulting,62.9,True,"Digital Marketing, SEO / SEM, Social Media","Communication, Strategic Planning"
+18927233,DIGITAL-MEDIA,3,Digital Marketing Specialist,Fox Racing,"Retail, Retail Apparel and Fashion, Wholesale",61.4,True,"Digital Marketing, SEO / SEM, Social Media",Communication
+18927233,DIGITAL-MEDIA,4,Marketing Coordinator/Content Creator,Stallion Infrastructure Services,"Equipment Rental Services, Oil and Gas, Security and Investigations",60.5,True,"Adobe Creative Suite, Digital Marketing, Public Relations, SEO / SEM, Social Media","Business Development, Copywriting, Data Analysis, Microsoft Office, OSHA / Safety, Recruiting"
+18927233,DIGITAL-MEDIA,5,SEO and Performance Marketing Coordinator,Rise48 Equity,Real Estate,58.2,True,"Public Relations, SEO / SEM, Social Media","Construction Management, Copywriting, Excel"
+49127329,ENGINEERING,1,Industrial Engineer,AllSTEM Connections,Semiconductor Manufacturing,58.5,True,"Lean / Six Sigma, Project Management",
+49127329,ENGINEERING,2,Industrial Engineer,SSi People,Aviation and Aerospace Component Manufacturing,52.8,True,Supply Chain & Logistics,
+49127329,ENGINEERING,3,Manufacturing Engineer (Principal Metals Engineer) ,Onward Technologies Limited,Medical Equipment Manufacturing,52.5,True,"Leadership, Project Management",
+49127329,ENGINEERING,4,Industrial Engineer,Revive Home Brands,Holding Companies,52.3,True,"Leadership, Lean / Six Sigma",
+49127329,ENGINEERING,5,Director of Operations,Insight Global,"Rail Transportation, Railroad Equipment Manufacturing",51.6,True,"Employee Relations, Leadership, Lean / Six Sigma, Project Management, Strategic Planning, Supply Chain & Logistics",Data Analysis
+32802563,ENGINEERING,1,Legal Assistant,InstantServe LLC,IT Services and IT Consulting,51.0,False,"Communication, Excel, Microsoft Office",
+32802563,ENGINEERING,2,Administrative Assistant,"Express Employment Professionals of Fort Worth, TX","Law Practice, Legal Services, Staffing and Recruiting",49.9,False,Communication,
+32802563,ENGINEERING,3,Data_Entry Clerk Part time,SAFRICAS INTERNATIONAL,Wholesale,49.3,False,"Communication, Customer Service, Microsoft Office",
+32802563,ENGINEERING,4,Project Assistant - Global Facilities (Ft. Worth),Burns & McDonnell,Construction,48.3,False,"Excel, Microsoft Office",
+32802563,ENGINEERING,5,Administrative Assistant,Associa,Real Estate,47.5,False,"Communication, Customer Service, Excel, Microsoft Office",
+34250007,FINANCE,1,Senior Staff Accountant,Tandym Group,Accounting,52.0,False,Accounting,
+34250007,FINANCE,2,Sr. Financial Analyst,Newell Brands,Manufacturing,48.1,True,"Accounting, SAP","Budgeting & Forecasting, Excel"
+34250007,FINANCE,3,Financial Analyst Sr,Jobs via eFinancialCareers,Staffing and Recruiting,46.1,True,Accounting,"Excel, Financial Analysis, GAAP"
+34250007,FINANCE,4,Net Revenue Analyst II - Accounting,CHRISTUS Health,Hospitals and Health Care,45.7,True,"Accounting, Tableau","Communication, Compliance / Labor Law"
+34250007,FINANCE,5,Accounting and Financial System Analyst,Coca-Cola Consolidated,Food and Beverage Services,45.4,True,"Accounting, SAP","Communication, Excel"
+24670867,FINANCE,1,Accounts Payable Coordinator,W3Global,Staffing and Recruiting,74.6,False,"Accounting, Auditing",
+24670867,FINANCE,2,Staff Accountant,Miramont Behavioral Health,Hospitals and Health Care,74.0,False,Accounting,
+24670867,FINANCE,3,Senior Staff Accountant,Tandym Group,Accounting,73.8,False,Accounting,
+24670867,FINANCE,4,Staff Accountant,LHH,Accounting,72.8,False,"Accounting, Auditing, Communication, GAAP",
+24670867,FINANCE,5,AP Accountant,Vaco,Accounting,71.5,False,"Accounting, Communication",
+27974588,FITNESS,1,Certified Group Fitness Instructor,YMCA of Prattville,"Health, Wellness & Fitness",74.4,True,Fitness / Coaching,
+27974588,FITNESS,2,Group Fitness Instructor,DonQ fitness,Health and Human Services,60.3,True,Fitness / Coaching,
+27974588,FITNESS,3,Personal Trainer,Unknown Company,General,59.1,True,Fitness / Coaching,
+27974588,FITNESS,4,Water Fitness Instructor,YMCA of Metropolitan Chicago,Non-profit Organizations,55.3,True,"CPR / BLS, Fitness / Coaching",
+27974588,FITNESS,5,Group Exercise Instructor - Healthy Living II,YMCA of Greater Seattle,Non-profit Organizations,54.0,False,"CPR / BLS, Fitness / Coaching",
+17915015,FITNESS,1,Certified Group Fitness Instructor,YMCA of Prattville,"Health, Wellness & Fitness",67.9,True,Fitness / Coaching,
+17915015,FITNESS,2,Wellness Specialist (Part-Time),City of Memphis,Government Administration,58.1,True,"CPR / BLS, Fitness / Coaching",Employee Relations
+17915015,FITNESS,3,Fitness Trainer,Troon,Hospitality,56.8,True,Fitness / Coaching,
+17915015,FITNESS,4,Group Class Instructor - Substitute,HealthFitness,Wellness and Fitness Services,56.7,True,"CPR / BLS, Fitness / Coaching",
+17915015,FITNESS,5,Group Fitness Instructor,DonQ fitness,Health and Human Services,56.6,True,Fitness / Coaching,
+27090089,HEALTHCARE,1,Radiology Academic Coord,MedStar Health,Hospitals and Health Care,49.3,True,"Communication, Curriculum & Teaching",
+27090089,HEALTHCARE,2,"Full Time Tenure Track Faculty, Economics Instructor",Whatcom Community College,Higher Education,48.7,False,"Communication, Curriculum & Teaching, Leadership",
+27090089,HEALTHCARE,3,"Part Time Faculty, Physician Assistant",South University,"Higher Education, Non-profit Organizations",48.3,True,"Communication, Curriculum & Teaching, Microsoft Office, Patient Care, Recruiting",Civil / Structural
+27090089,HEALTHCARE,4,Curriculum Coordinator,Palm Beach Atlantic University,Higher Education,48.1,False,"Communication, Curriculum & Teaching",
+27090089,HEALTHCARE,5,Associate Dean of Student Affairs for Residence Life,Art Institute of Chicago,"Higher Education, Museums, Historical Sites, and Zoos",47.8,False,"Customer Service, Leadership, Microsoft Office",
+85417107,HEALTHCARE,1,"Recruiter, Talent Acquisition",Paychex,Human Resources Services,61.5,False,"Communication, Recruiting, Social Media",
+85417107,HEALTHCARE,2,Recruiter,Health Business Solutions,Hospitals and Health Care,57.0,True,"Communication, Patient Care, Recruiting, Social Media",
+85417107,HEALTHCARE,3,Recruiter,Complete Staffing Solutions,Staffing and Recruiting,53.8,False,"Communication, Microsoft Office, Recruiting, Social Media",Networking
+85417107,HEALTHCARE,4,Recruiter (Hybrid),Agrace,Hospitals and Health Care,53.7,True,"Microsoft Office, Recruiting, Social Media",
+85417107,HEALTHCARE,5,Corporate Recruiter (100% onsite),Retail Options,"Manufacturing, Retail, Retail Groceries",53.6,False,"Communication, Microsoft Office, Recruiting, Sales & Negotiation, Social Media","Leadership, Networking, Onboarding & Training, Strategic Planning"
+13879043,HR,1,Bilingual HR Generalist (English/Spanish),"CPS, Inc.",Staffing and Recruiting,65.8,True,"Employee Relations, Leadership, Payroll, Recruiting",
+13879043,HR,2,Human Resources Generalist,The Acuity Group,"Food and Beverage Manufacturing, Industrial Machinery Manufacturing, Manufacturing",64.4,True,"Employee Relations, Recruiting",Communication
+13879043,HR,3,Human Resources Generalist,TBG | The Bachrach Group,International Trade and Development,63.6,True,"Payroll, Recruiting",
+13879043,HR,4,Senior Human Resources Business Partner,Potere Search (PS),Environmental Services,61.6,True,"Employee Relations, Leadership, Recruiting",
+13879043,HR,5,Human Resources Generalist,TriSource,Manufacturing,61.3,True,"Employee Relations, Recruiting","Communication, Onboarding & Training"
+24508725,HR,1,Human Resources Generalist (NY+TX),MINISO USA,Retail,68.1,True,"Communication, Employee Relations, HRIS / Workday, Microsoft Office, Payroll, Recruiting",
+24508725,HR,2,Human Resources Generalist,Dollar General,Retail,64.5,True,"Communication, Employee Relations, Excel, HRIS / Workday, Leadership, Recruiting",Onboarding & Training
+24508725,HR,3, Human Resource  Generalist,PriceSenz,Human Resources Services,63.4,True,"Communication, Employee Relations, HRIS / Workday, Microsoft Office, Recruiting",
+24508725,HR,4,Sr Human Resource Generalist,"M & M Industries, Inc.",Packaging & Containers,63.4,False,"Communication, Compliance / Labor Law, Employee Relations, Payroll, Recruiting",
+24508725,HR,5,HR Generalist,World Kinect,Oil and Gas,63.0,True,"Communication, Customer Service, Employee Relations, Excel, HRIS / Workday, Payroll",Onboarding & Training
+28035460,INFORMATION-TECHNOLOGY,1,Cyber Security Specialist,"Protechture, LLC",IT Services and IT Consulting,44.7,True,"Communication, Cybersecurity",
+28035460,INFORMATION-TECHNOLOGY,2,Information Security Engineer,Open Systems Technologies,Staffing and Recruiting,43.8,True,Cybersecurity,
+28035460,INFORMATION-TECHNOLOGY,3,Cyber Security Engineer,Kaizen Technologies,IT Services and IT Consulting,43.8,True,"Communication, Cybersecurity",
+28035460,INFORMATION-TECHNOLOGY,4,Chemical/ Process Engineering Intern - Summer 2024,Jacobs,"Civil Engineering, Design Services, IT Services and IT Consulting",43.1,True,Communication,
+28035460,INFORMATION-TECHNOLOGY,5,Security Engineer,DivergeIT,IT Services and IT Consulting,38.7,True,"Communication, Cybersecurity",Azure
+13405733,INFORMATION-TECHNOLOGY,1,Senior Business Analyst with Drupal,Donnelly & Moore Corporation,IT Services and IT Consulting,51.8,True,"Agile / Scrum, Communication, Leadership, Lean / Six Sigma",
+13405733,INFORMATION-TECHNOLOGY,2,Project Manager for an ERP Migration,Bayforce,Motor Vehicle Manufacturing,51.6,False,"Communication, Leadership, Project Management",
+13405733,INFORMATION-TECHNOLOGY,3,Project Management Director,Service Corporation International,Individual and Family Services,51.5,False,"Communication, Leadership, Project Management",Accounting
+13405733,INFORMATION-TECHNOLOGY,4,Senior IT Project Manager,H.W. Kaufman Group,Insurance,51.1,True,"Agile / Scrum, Communication, Leadership, Project Management, Salesforce / CRM",
+13405733,INFORMATION-TECHNOLOGY,5,Project Manager - Financial Systems,The Phoenix Group,"Information Services, Legal Services",50.8,True,"Agile / Scrum, Leadership, Project Management",
+14667659,PUBLIC-RELATIONS,1,Public Relations Manager,Kip Hunter Marketing,Advertising Services,46.2,True,"Communication, Public Relations",
+14667659,PUBLIC-RELATIONS,2,Chief Marketing Officer,Ambiance Matchmaking,Individual and Family Services,46.2,True,"Communication, Leadership, Public Relations, Strategic Planning",
+14667659,PUBLIC-RELATIONS,3,Public Relations Associate,Home Care Powered by AUAF,Health and Human Services,44.8,True,Public Relations,
+14667659,PUBLIC-RELATIONS,4,Sales Coordinator,A Hiring Company,Business Content,43.2,False,"Communication, Customer Service, Excel, Microsoft Office, Project Management, Public Relations","Budgeting & Forecasting, Sales & Negotiation"
+14667659,PUBLIC-RELATIONS,5,PR and Marketing Senior Account Manager,CKP,Public Relations and Communications Services,41.3,True,"Communication, Leadership, Public Relations",Business Development
+24590489,PUBLIC-RELATIONS,1,Billing Specialist - Chicago,Sidley Austin LLP,Law Practice,49.7,False,"Accounting, Communication",
+24590489,PUBLIC-RELATIONS,2,Accounts Receivable Specialist,TLD,Aviation and Aerospace Component Manufacturing,47.1,False,Accounting,
+24590489,PUBLIC-RELATIONS,3,Project Accountant / Senior Project Accountant,Unknown Company,"Building Construction, Construction, Real Estate",46.5,False,Accounting,
+24590489,PUBLIC-RELATIONS,4,Field Accounting Coordinator,DHL Supply Chain,"Transportation, Logistics, Supply Chain and Storage",46.2,False,Accounting,
+24590489,PUBLIC-RELATIONS,5,AP Accountant,Vaco,Accounting,45.9,False,"Accounting, Communication",
+98108571,SALES,1,Retail Sales Associate,Charity Advertising and Marketing Partners,"Advertising Services, Retail, Telecommunications",51.4,True,Communication,
+98108571,SALES,2,Associate Graphic Design Intern,Ingersoll Rand,Industrial Machinery Manufacturing,49.6,False,"Adobe Creative Suite, Communication",Microsoft Office
+98108571,SALES,3,Advertising Graphic Designer,Boulder Weekly,Writing and Editing,48.4,False,"Adobe Creative Suite, Communication",
+98108571,SALES,4,Senior Graphic Designer,Ettika,Retail Luxury Goods and Jewelry,46.9,True,Communication,
+98108571,SALES,5,Graphic Designer,Allegra Marketing • Print • Mail - Lisle/Naperville,Advertising Services,45.6,False,Communication,
+16121015,SALES,1,Part Time - Head Cashier - Flexible,"Lowe's Companies, Inc.",Retail,38.2,True,,Customer Service
+16121015,SALES,2,Full Time - Head Cashier - Day,"Lowe's Companies, Inc.",Retail,37.8,True,,Customer Service
+16121015,SALES,3,Full Time - Head Cashier - Day,"Lowe's Companies, Inc.",Retail,37.8,True,,Customer Service
+16121015,SALES,4,Cashier Food Service,Yale New Haven Health,Hospitals and Health Care,37.3,False,,"Customer Service, Fitness / Coaching"
+16121015,SALES,5,Part Time - Head Cashier - Flexible,"Lowe's Companies, Inc.",Retail,37.0,True,,Customer Service
+20399718,TEACHER,1,Special Education Teacher,Alexander Leigh Center for Autism,"Education Administration Programs, Hospitals and Health Care, Primary and Secondary Education",74.5,True,Communication,
+20399718,TEACHER,2,"Self-contained Special Education Teacher, (Secondary) → $5,000 Sign-on Bonus!","ChanceLight Behavioral Health, Therapy, & Education",Education,73.9,True,"Communication, Curriculum & Teaching",
+20399718,TEACHER,3,Special Education Teacher-Lincoln/Montessori (Anticipated),"Norfolk Public Schools, Nebraska",Primary and Secondary Education,73.3,True,"Communication, Curriculum & Teaching",
+20399718,TEACHER,4,Special Education Teacher,Unknown Company,General,72.9,True,Communication,
+20399718,TEACHER,5,Education Specialist,Education for Change Public Schools,"Education, Education Administration Programs, Primary and Secondary Education",72.5,True,"Communication, Curriculum & Teaching",
+17481570,TEACHER,1,Special Education Teacher,Celebrate Dyslexia Schools,Education Administration Programs,78.3,True,"Communication, Curriculum & Teaching",
+17481570,TEACHER,2,Special Education Teacher,Unknown Company,General,77.9,True,Communication,
+17481570,TEACHER,3,Special Education Self-Contained Teacher,International Leadership of Texas,Education Administration Programs,77.2,True,"Communication, Curriculum & Teaching",
+17481570,TEACHER,4,Special Education Teacher-Lincoln/Montessori (Anticipated),"Norfolk Public Schools, Nebraska",Primary and Secondary Education,76.8,True,"Communication, Curriculum & Teaching",
+17481570,TEACHER,5,Special Education Teacher,Alexander Leigh Center for Autism,"Education Administration Programs, Hospitals and Health Care, Primary and Secondary Education",76.0,True,Communication,

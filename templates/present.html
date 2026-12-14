@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>CareerMatch</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/paradigm/ParadigmSerif-BetaRegular.woff2') }}" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="{{ url_for('static', filename='fonts/paradigm/ParadigmSemiMonoBeta-Regular.woff2') }}" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="{{ url_for('static', filename='paradigm.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='present.css') }}" />
+</head>
+<body>
+  <div class="present-layout">
+  <div class="deck-shell">
+    <div class="deck-progress"><div class="deck-progress-fill" id="progress-fill" style="width:8.3%"></div></div>
+
+    <main class="deck-stage">
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active" data-notes="Plan for 1 minute. Introduce CareerMatch for CMPSC 445. This single browser deck covers the problem, data, model benchmarks, live 107,636 job demo, and honest assessment.">
+        <div class="slide-inner">
+          <h1 class="cover-title" style="margin-top:0;">CareerMatch</h1>
+          <p class="cover-sub">Resume classification, job ranking across 107,636 LinkedIn postings, and skill gap analysis.</p>
+
+          <div class="grid-4" style="margin-bottom:28px;">
+            <div class="stat">
+              <div class="label">LinkedIn jobs indexed</div>
+              <div class="big-num">{{ "{:,}".format(data_stats.jobs.clean_count) }}</div>
+            </div>
+            <div class="stat">
+              <div class="label">Linear SVM test accuracy</div>
+              <div class="big-num">{{ "%.1f"|format(eval_report.classification.models[eval_report.classification.best_model_name].test_accuracy * 100) }}%</div>
+            </div>
+            <div class="stat">
+              <div class="label">Hybrid ranker MRR@5</div>
+              <div class="big-num">{{ "%.1f"|format(eval_report.ranking.hybrid_mrr_at_5 * 100) }}%</div>
+            </div>
+            <div class="stat">
+              <div class="label">Live query latency</div>
+              <div class="big-num">&lt; 200 ms</div>
+            </div>
+          </div>
+
+          <div style="font-size:15px;font-weight:600;">Wai Soon Tee</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: OUTLINE -->
+      <section class="slide">
+        <div class="slide-inner">
+          <h2 class="slide-title">Outline</h2>
+          <div class="panel" style="padding:0;">
+            <table class="table">
+              <tbody>
+                <tr class="outline-row" data-jump="2" style="cursor:pointer;">
+                  <td style="width:72px;color:var(--color-text-muted);padding:18px 20px;">01</td>
+                  <td style="font-family:var(--font-family-serif);font-size:24px;padding:18px 20px;">Problem statement</td>
+                </tr>
+                <tr class="outline-row" data-jump="3" style="cursor:pointer;">
+                  <td style="color:var(--color-text-muted);padding:18px 20px;">02</td>
+                  <td style="font-family:var(--font-family-serif);font-size:24px;padding:18px 20px;">Data sources and exploration</td>
+                </tr>
+                <tr class="outline-row" data-jump="5" style="cursor:pointer;">
+                  <td style="color:var(--color-text-muted);padding:18px 20px;">03</td>
+                  <td style="font-family:var(--font-family-serif);font-size:24px;padding:18px 20px;">Technical approach and results</td>
+                </tr>
+                <tr class="outline-row" data-jump="9" style="cursor:pointer;">
+                  <td style="color:var(--color-text-muted);padding:18px 20px;">04</td>
+                  <td style="font-family:var(--font-family-serif);font-size:24px;padding:18px 20px;">Live demonstration</td>
+                </tr>
+                <tr class="outline-row" data-jump="10" style="cursor:pointer;">
+                  <td style="color:var(--color-text-muted);padding:18px 20px;">05</td>
+                  <td style="font-family:var(--font-family-serif);font-size:24px;padding:18px 20px;">Assessment and improvements</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: PROBLEM STATEMENT -->
+      <section class="slide">
+        <div class="slide-inner">
+          <h2 class="slide-title">Problem statement</h2>
+
+          <div class="tabs" id="prob-tabs">
+            <button type="button" class="tab active" data-prob="overview">Overview</button>
+            <button type="button" class="tab" data-prob="ats">Keyword ATS failure</button>
+            <button type="button" class="tab" data-prob="cm">CareerMatch ML</button>
+          </div>
+
+          <div id="prob-overview" class="grid-2">
+            <div class="panel">
+              <h3>The problem</h3>
+              <ul class="clean-list">
+                <li>Job seekers send dozens of applications without knowing which roles fit their skills.</li>
+                <li>Recruiters and automated filters scan for exact keywords, screening out strong candidates when wording differs.</li>
+                <li>Reading long job descriptions one at a time takes hours and is easy to get wrong.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Our solution</h3>
+              <ul class="clean-list">
+                <li>Compare a resume against 107,636 job postings using machine learning.</li>
+                <li>Extract key skills and experience, score how well each posting matches, and rank the best fits.</li>
+                <li>Show missing skills so applicants know what to improve and make first screening fairer and more transparent.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="prob-ats" class="grid-2 hidden">
+            <div class="panel">
+              <h3>Why keyword filters fail</h3>
+              <ul class="clean-list">
+                <li>Applicants have to guess exact job titles and keywords.</li>
+                <li>One missing phrase can filter out a qualified candidate before a human reads the resume.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Example on a real resume line</h3>
+              <p class="hint">Job posting asks for "Azure, C#, .NET Core, SQL Server"</p>
+              <div class="code-chip" style="margin-bottom:12px;">"Developed ASP.NET and C# web apps with SQL stored procedures."</div>
+              <span class="status-pill danger">Strict keyword filter flags missing "Azure" and rejects</span>
+            </div>
+          </div>
+
+          <div id="prob-cm" class="grid-2 hidden">
+            <div class="panel">
+              <h3>How CareerMatch frames it as ML</h3>
+              <ul class="clean-list">
+                <li>Predicts 1 of 24 career fields with calibrated Linear SVM.</li>
+                <li>Ranks 107,636 LinkedIn jobs in under 200 ms.</li>
+                <li>Shows score breakdown, matched skills, and skill gaps.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Same resume scored by CareerMatch</h3>
+              <div style="font-size:12px;color:var(--color-text-muted);margin:8px 0 6px;">Matched skills on resume</div>
+              <div class="skill-row" style="margin-bottom:12px;">
+                <span class="status-pill applied">.NET</span>
+                <span class="status-pill applied">C#</span>
+                <span class="status-pill applied">SQL</span>
+              </div>
+              <div style="font-size:12px;color:var(--color-text-muted);margin-bottom:6px;">Skill gap to learn for this role</div>
+              <div class="skill-row" style="margin-bottom:12px;">
+                <span class="status-pill danger">Azure</span>
+              </div>
+              <span class="status-pill applied">77% match, ranked #1 of 107,636 jobs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: DATA SOURCES + LIVE CLEANING PLAYGROUND -->
+      <section class="slide" data-notes="Plan for 3 minutes. Cover both Kaggle datasets, licenses, 643.5 MB disk size, and RAM-only PDF privacy. Click Run live cleaner to show PII removal, lemmatization, and skill extraction live through Flask.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Data sources and preprocessing</h2>
+
+          <div class="panel" style="margin-bottom:16px;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>License</th>
+                  <th>Raw size</th>
+                  <th>After cleaning</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>LinkedIn Job Postings</strong></td>
+                  <td>CC BY-SA 4.0 (coursework only)</td>
+                  <td>123,849 rows, 531 MB</td>
+                  <td class="amount">107,636 unique jobs</td>
+                  <td>Live ranking pool (16,015 reposts &amp; 70.9% missing salary dropped)</td>
+                </tr>
+                <tr>
+                  <td><strong>Resume Dataset</strong></td>
+                  <td>CC0 Public Domain</td>
+                  <td>2,484 rows, 113 MB</td>
+                  <td class="amount">2,481 resumes (24 classes)</td>
+                  <td>Stratified 70 / 15 / 15 train, val, test splits</td>
+                </tr>
+                <tr>
+                  <td><strong>User PDF Upload</strong></td>
+                  <td>User owned</td>
+                  <td>1 file per request</td>
+                  <td class="amount">In RAM only</td>
+                  <td>Parsed with pypdf, never written to disk</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Raw input</h3>
+              <div class="field" style="margin-top:8px;">
+                <textarea id="clean-input" rows="3">DATABASE PROGRAMMER (.NET) Contact: dev@example.com | (555) 234-9876. Built C#, ASP.NET, HTML5, JavaScript, and SQL Server web apps at https://portfolio.dev.</textarea>
+              </div>
+              <button type="button" class="btn btn-indigo btn-sm" id="run-clean-btn">Clean</button>
+            </div>
+            <div class="panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <h3 style="margin:0;">Cleaned output</h3>
+                <div class="tabs" id="s3-tabs" style="margin:0;border:0;">
+                  <button type="button" class="tab active" data-s3="out" style="padding:3px 10px;font-size:12px;">Output</button>
+                  <button type="button" class="tab" data-s3="code" style="padding:3px 10px;font-size:12px;">Code</button>
+                </div>
+              </div>
+              <div id="s3-out">
+                <div id="clean-output" class="code-chip" style="margin:4px 0 10px;"></div>
+                <div id="clean-skills" class="skill-row" style="margin-bottom:0;"></div>
+              </div>
+              <div id="s3-code" class="hidden">
+                <div class="code-file">src/text_utils.py</div>
+                <pre class="code-block">def strip_pii(text: str) -&gt; str:
+    text = _EMAIL_RE.sub(" ", text)
+    text = _PHONE_RE.sub(" ", text)
+    return _URL_RE.sub(" ", text)
+
+def extract_text_from_pdf(file_bytes: bytes) -&gt; str:
+    reader = PdfReader(io.BytesIO(file_bytes))
+    return "\n".join(p.extract_text() or "" for p in reader.pages)</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: EDA CHARTS (INTERACTIVE SWITCHER) -->
+      <section class="slide" data-notes="Plan for 2.5 minutes. Switch between both charts. Point out the 22 to 120 class imbalance on the first chart, which requires Macro-F1, and the 123,849 to 107,636 cleaning funnel on the second chart.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Exploratory data analysis</h2>
+
+          <div class="tabs" id="eda-tabs">
+            <button type="button" class="tab active" data-img="/charts/01_eda_resume_categories.png" data-cap="2,481 resumes across 24 categories. Automobile (36) and BPO (22) form a small tail, so Macro-F1 is essential alongside Accuracy.">Resume 24-class distribution</button>
+            <button type="button" class="tab" data-img="/charts/02_eda_jobs_cleaning_and_skills.png" data-cap="123,849 raw postings drop to 107,636 unique jobs after removing 16,015 reposts. Canonical extraction matches skills on 94.7% of jobs and 99.4% of resumes.">LinkedIn funnel &amp; top 15 skills</button>
+          </div>
+
+          <div class="chart-frame">
+            <img id="eda-img" src="/charts/01_eda_resume_categories.png" alt="EDA visualization" />
+          </div>
+          <p id="eda-cap" class="hint" style="margin-top:10px;text-align:center;font-size:14px;">
+            2,481 resumes across 24 categories. Automobile (36) and BPO (22) form a small tail, so Macro-F1 is essential alongside Accuracy.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ML TECHNIQUES + INTERACTIVE HYBRID SCORE SIMULATOR -->
+      <section class="slide" data-notes="Plan for 3 minutes. Cite Salton and Buckley (1988), Manning et al. (2008), and Joachims (1998) for TF-IDF and Linear SVM. Drag the sliders on the right to explain how the 65, 20, and 15 weights balance wording, skills, and field fit.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Technical approach</h2>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Research justification</h3>
+              <ul class="clean-list">
+                <li>Sublinear TF-IDF with unigrams and bigrams captures phrases and dampens repeated keywords (Salton and Buckley, 1988; Manning et al., 2008).</li>
+                <li>Linear SVM with Platt calibration separates 20,000 sparse text features without overfitting (Joachims, 1998).</li>
+                <li>Balanced class weights compensate for the 22 to 120 class imbalance.</li>
+                <li>The stack uses Python, scikit-learn, SciPy, NLTK, Flask, and pypdf.</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <h3 style="margin:0;">Hybrid scoring</h3>
+                <div class="tabs" id="s5-tabs" style="margin:0;border:0;">
+                  <button type="button" class="tab active" data-s5="sim" style="padding:3px 10px;font-size:12px;">Weight sliders</button>
+                  <button type="button" class="tab" data-s5="code" style="padding:3px 10px;font-size:12px;">Python code</button>
+                </div>
+              </div>
+
+              <div id="s5-sim">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <p class="hint" style="margin:0;">Example job: Cosine 77%, Skills 100%, SVM 48%</p>
+                  <button type="button" class="btn btn-outline btn-sm" id="reset-weights-btn">65 / 20 / 15</button>
+                </div>
+
+                <div class="slider-row">
+                  <span>TF-IDF Cosine</span>
+                  <input type="range" id="w-cos" min="0" max="100" value="65" />
+                  <strong id="w-cos-lbl">65%</strong>
+                </div>
+                <div class="slider-row">
+                  <span>Skill Overlap</span>
+                  <input type="range" id="w-skl" min="0" max="100" value="20" />
+                  <strong id="w-skl-lbl">20%</strong>
+                </div>
+                <div class="slider-row">
+                  <span>SVM Field Fit</span>
+                  <input type="range" id="w-cat" min="0" max="100" value="15" />
+                  <strong id="w-cat-lbl">15%</strong>
+                </div>
+
+                <div style="margin-top:16px;padding-top:14px;border-top:1px solid hsl(var(--border));display:flex;justify-content:space-between;align-items:baseline;">
+                  <span style="color:hsl(var(--muted-foreground));font-size:13px;">Computed match score (normalized weights)</span>
+                  <span class="big-num" id="sim-score" style="margin:0;">77.3%</span>
+                </div>
+              </div>
+
+              <div id="s5-code" class="hidden">
+                <div class="code-file">src/matcher.py</div>
+                <pre class="code-block">q_vec = self.ranker_vectorizer.transform([cleaned]).astype(np.float32)
+cos_scores = (self.job_tfidf @ q_vec.T).toarray().ravel()
+
+# Shortlist top 200 across 107,636 postings in O(N)
+cand_idx = np.argpartition(cos_scores, -200)[-200:]
+cos_norm = np.clip(cos_scores[cand_idx] / 0.45, 0.0, 1.0)
+cat_align = best_proba[self.job_cat_indices[cand_idx]]
+
+final_scores = 0.65 * cos_norm + 0.20 * skill_scores + 0.15 * cat_align</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: DIFFICULTIES ENCOUNTERED -->
+      <section class="slide" data-notes="Plan for 2 minutes. Walk through three measured engineering bottlenecks. First, O(N) n-gram hashing gave a 154x speedup over regex backtracking. Second, balanced class weights fixed rare-class drops. Third, startup warmup removed the NLTK cold-start spike.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Difficulties encountered</h2>
+
+          <div class="grid-3">
+            <div class="panel">
+              <div class="big-num">154x</div>
+              <h3>Regex backtracking at 107K scale</h3>
+              <ul class="clean-list" style="font-size:14.5px;">
+                <li>104-skill regex took 23.1s per 1,000 jobs (41 min projected).</li>
+                <li>Replaced with O(N) 1-, 2-, 3-gram hash tables + 8 cores.</li>
+                <li>Dropped to 0.15s per 1,000 jobs (55.1s total).</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <div class="big-num">+16.4 pts</div>
+              <h3>24-class imbalance</h3>
+              <ul class="clean-list" style="font-size:14.5px;">
+                <li>BPO (22) and Automobile (36) were ignored by unweighted baselines.</li>
+                <li>Tuned class_weight="balanced" on validation Macro-F1.</li>
+                <li>Test Macro-F1 rose from 54.5% to 70.9%.</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <div class="big-num">10x faster</div>
+              <h3>Flask cold-start latency</h3>
+              <ul class="clean-list" style="font-size:14.5px;">
+                <li>Lazy NLTK WordNet load spiked the first live query to 1,990 ms.</li>
+                <li>Added startup warmup + float32 sparse CSR job matrix.</li>
+                <li>Queries stay under 200 ms across 107,636 postings.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button type="button" class="btn btn-outline btn-sm" id="s6-code-btn">Code</button>
+            <div id="s6-code" class="panel hidden" style="margin-top:10px;padding:14px;">
+              <div class="code-file">src/text_utils.py (replaced 104-branch regex alternation, 23.1s down to 0.15s per 1,000 postings)</div>
+              <pre class="code-block">def extract_skills(text: str) -&gt; list[str]:
+    tokens = [t.rstrip(".,;:") for t in _SKILL_TOKEN_RE.findall(text.lower())]
+    found: set[str] = set()
+    for i, tok in enumerate(tokens):
+        if tok in _UNIGRAM_SKILLS: found.add(_UNIGRAM_SKILLS[tok])
+        if i + 1 &lt; len(tokens) and (tok, tokens[i + 1]) in _BIGRAM_SKILLS:
+            found.add(_BIGRAM_SKILLS[(tok, tokens[i + 1])])
+        if i + 2 &lt; len(tokens) and (tok, tokens[i + 1], tokens[i + 2]) in _TRIGRAM_SKILLS:
+            found.add(_TRIGRAM_SKILLS[(tok, tokens[i + 1], tokens[i + 2])])
+    return sorted(found)</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: CLASSIFIER BENCHMARK (INTERACTIVE MODEL INSPECTOR) -->
+      <section class="slide" data-notes="Plan for 2 minutes. Click Naive Bayes, Cosine k-NN, Logistic Regression, and Linear SVM on the right to show tuned hyperparameters, 5-fold CV stability, and the 95% confidence interval.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Classification benchmark</h2>
+
+          <div class="grid-2" style="grid-template-columns:1.35fr 1fr;">
+            <div class="chart-frame">
+              <img src="/charts/03_model_comparison.png" alt="Classifier comparison" />
+            </div>
+
+            <div class="panel">
+              <div class="pill-bar" id="model-pills">
+                {% for name in eval_report.classification.models.keys() %}
+                <button type="button" class="btn btn-sm {{ 'btn-indigo' if name == eval_report.classification.best_model_name else 'btn-outline' }}" data-model="{{ name }}">{{ name }}</button>
+                {% endfor %}
+              </div>
+              <div id="model-detail-box"></div>
+              <p class="hint" style="margin-top:14px;">95% confidence interval on Linear SVM test accuracy (n = 373): <strong>69.3% to 78.2%</strong> (error 26.3% plus or minus 4.5%).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: RANKING & INTERPRETABILITY (LIVE KEYWORD EXPLORER) -->
+      <section class="slide" data-notes="Plan for 2 minutes. Hybrid ML lifts Precision@5 from 40.4% to 47.9% and MRR@5 from 48.9% to 62.3%. Click different categories on the right to inspect the TF-IDF terms learned by Logistic Regression.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Ranking and interpretability</h2>
+
+          <div class="grid-2" style="grid-template-columns:1.05fr 1fr;align-items:start;">
+            <div class="chart-frame">
+              <img src="/charts/06a_ranking_bar.png" alt="Ranking quality" style="max-height:58vh;" />
+            </div>
+
+            <div class="panel">
+              <div class="pill-bar" id="kw-pills" style="gap:6px;margin-bottom:14px;"></div>
+              <div style="font-size:13px;font-weight:650;color:hsl(var(--muted-foreground));margin-bottom:8px;">
+                Learned TF-IDF terms for <span id="kw-cat-name" style="color:hsl(var(--foreground));">IT</span>
+              </div>
+              <div id="kw-terms" class="skill-row" style="margin-bottom:0;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: LIVE EMBEDDED DEMO -->
+      <section class="slide" style="padding:18px 32px 14px;" data-notes="Plan for 6 to 7 minutes live on this slide. First, inspect the IT sample and click See why. Second, click the Finance sample. Third, switch between Hybrid ML and Baseline Cosine. Fourth, upload your PDF resume live.">
+        <div class="slide-inner" style="max-width:1280px;">
+          <div style="margin-bottom:10px;">
+            <span style="font-family:var(--font-family-serif);font-size:26px;">Live demonstration</span>
+          </div>
+
+          <div class="demo-embed-bar">
+            <div class="demo-embed-left">
+              <label class="btn btn-indigo btn-sm" for="demo-pdf" style="cursor:pointer;">
+                Upload PDF resume
+                <input type="file" id="demo-pdf" accept=".pdf" hidden />
+              </label>
+              <span style="font-size:12px;color:hsl(var(--muted-foreground));margin-left:4px;">Samples:</span>
+              {% for sample in demo_resumes[:4] %}
+              <button type="button" class="btn btn-outline btn-sm demo-sample-btn" data-idx="{{ loop.index0 }}">
+                {{ 'IT' if sample.category == 'INFORMATION-TECHNOLOGY' else sample.label }}
+              </button>
+              {% endfor %}
+            </div>
+            <div class="tabs" id="demo-mode-tabs" style="margin:0;border:0;">
+              <button type="button" class="tab active" data-mode="hybrid" style="padding:4px 10px;font-size:13px;">Hybrid ML</button>
+              <button type="button" class="tab" data-mode="cosine" style="padding:4px 10px;font-size:13px;">Baseline (Cosine)</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="stat" style="padding:10px 14px;">
+              <div class="label">Predicted field</div>
+              <div class="value" id="d-field" style="font-size:18px;">Loading</div>
+              <div style="font-size:11.5px;color:hsl(var(--muted-foreground));" id="d-field-sub"></div>
+            </div>
+            <div class="stat" style="padding:10px 14px;">
+              <div class="label">Skills found</div>
+              <div class="value" id="d-skills" style="font-size:18px;">Loading</div>
+              <div style="font-size:11.5px;color:hsl(var(--muted-foreground));" id="d-skills-sub"></div>
+            </div>
+            <div class="stat" style="padding:10px 14px;">
+              <div class="label">Top missing skill</div>
+              <div class="value" id="d-gap" style="font-size:18px;">Loading</div>
+              <div style="font-size:11.5px;color:hsl(var(--muted-foreground));" id="d-speed"></div>
+            </div>
+          </div>
+
+          <div class="explore-layout with-detail" style="gap:14px;">
+            <div class="listing-grid" id="d-matches" style="gap:8px;"></div>
+            <aside class="detail-panel" id="d-detail" style="padding:16px;position:static;max-height:none;"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: HONEST ASSESSMENT (POSITIVE VS NEGATIVE TABS) -->
+      <section class="slide" data-notes="Plan for 3.5 minutes. Spend 1.5 minutes on Strengths (HR 91.4%, Construction 88.9%, IT 85.7%, Accountant Precision@5 from 0.60 to 1.00). Then click Failure modes to walk through the confusion matrix and negative examples.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Assessment</h2>
+
+          <div class="tabs" id="assess-tabs">
+            <button type="button" class="tab active" data-assess="pos">Strengths and positive examples</button>
+            <button type="button" class="tab" data-assess="neg">Failure modes and negative examples</button>
+          </div>
+
+          <div id="assess-pos" class="grid-2" style="grid-template-columns:1.35fr 1fr;">
+            <div class="chart-frame">
+              <img src="/charts/05_per_class_f1.png" alt="Per class F1" />
+            </div>
+            <div class="panel">
+              <h3>Where CareerMatch works well</h3>
+              <ul class="clean-list" style="font-size:15px;">
+                <li>HR reached 91.4% F1 with 100% test recall.</li>
+                <li>Construction and Aviation both reached 88.9% F1.</li>
+                <li>Information Technology reached 85.7% F1 with 100% recall.</li>
+                <li>Accountant ranking improved Precision@5 from 0.60 (cosine) to 1.00 (hybrid).</li>
+                <li>The held-out .NET resume matched 10 of 10 relevant roles and flagged Azure as missing.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="assess-neg" class="grid-2 hidden" style="grid-template-columns:1.25fr 1fr;">
+            <div class="chart-frame">
+              <img src="/charts/04_confusion_matrix.png" alt="Confusion matrix" />
+            </div>
+            <div class="panel">
+              <h3>Negative examples</h3>
+              <ul class="clean-list" style="font-size:15px;">
+                <li>BPO (22 total) and Automobile (36 total) dropped to 50% F1 due to low sample counts.</li>
+                <li>22% of Finance resumes were predicted as Accountant, and Apparel overlapped with Designer.</li>
+                <li>A hospital dietary resume labeled Healthcare was predicted as Chef because it focused on food preparation.</li>
+                <li>Agriculture and Advocate scored 0.00 Precision@5 on sample test resumes due to LinkedIn domain skew and mixed Advocate labels.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: POTENTIAL IMPROVEMENTS -->
+      <section class="slide" data-notes="Plan for 1.5 minutes. Tie each upgrade to a failure mode on Slide 10. Sentence-BERT plus FAISS handles synonyms, multi-label categories handle Finance and Accountant overlap, NER catches new skills, and a live feed plus seniority parsing fixes stale and mis-leveled jobs.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Potential improvements</h2>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Dense semantic embeddings and FAISS</h3>
+              <p class="hint" style="font-size:15px;margin-top:6px;">Replace TF-IDF retrieval with Sentence-BERT (all-MiniLM-L6-v2) so synonyms and paraphrased work history match.</p>
+            </div>
+            <div class="panel">
+              <h3>Multi-label career categories</h3>
+              <p class="hint" style="font-size:15px;margin-top:6px;">Allow resumes to hold overlapping domains such as Finance and Accountant instead of a single label.</p>
+            </div>
+            <div class="panel">
+              <h3>NER skill extraction and class balancing</h3>
+              <p class="hint" style="font-size:15px;margin-top:6px;">Replace the fixed 104-skill list with a lightweight NER model and collect more resumes for BPO and Automobile.</p>
+            </div>
+            <div class="panel">
+              <h3>Live job feed and seniority parsing</h3>
+              <p class="hint" style="font-size:15px;margin-top:6px;">Replace the 2023 to 2024 Kaggle snapshot with a licensed live feed and parse years of experience separately.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CONCLUSION & REFERENCES -->
+      <section class="slide" data-notes="Plan for 1 minute. Summarize the headline metrics, thank the audience, and invite questions on Discussions Channel M14Q&A.">
+        <div class="slide-inner">
+          <h2 class="slide-title">Conclusion and references</h2>
+
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Headline results</h3>
+              <ul class="clean-list">
+                <li>Linear SVM reached 73.7% accuracy and 70.9% Macro-F1, beating Naive Bayes by 16.4 percentage points.</li>
+                <li>The hybrid ranker lifted MRR@5 from 48.9% to 62.3% across 107,636 jobs.</li>
+                <li>The live PDF demo runs in under 200 ms and stores zero uploads.</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <h3>References</h3>
+              <ul class="clean-list" style="font-size:14px;">
+                <li>Joachims (1998). Text categorization with SVMs. ECML-98, pp. 137-142.</li>
+                <li>Salton &amp; Buckley (1988). Term-weighting in retrieval. IPM, 24(5).</li>
+                <li>Manning, Raghavan, &amp; Schuetze (2008). Intro to Information Retrieval.</li>
+                <li>Pedregosa et al. (2011). Scikit-learn: ML in Python. JMLR, 12.</li>
+                <li>Kaggle: arshkon/linkedin-job-postings; snehaanbhawal/resume-dataset.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM PRESENTER BAR -->
+    <footer class="deck-bar">
+      <div class="deck-bar-group">
+        <button type="button" class="btn btn-outline btn-sm" id="prev-btn">Prev</button>
+        <button type="button" class="btn btn-primary btn-sm" id="next-btn">Next</button>
+        <span id="slide-counter" style="font-size:13px;font-weight:600;color:var(--color-text-muted);margin-left:6px;font-family:var(--font-family-semi-mono);">1 / 13</span>
+      </div>
+
+      <div class="slide-dots" id="slide-dots"></div>
+
+      <div class="deck-bar-group">
+        <span class="timer-pill" id="deck-timer" title="Click to reset timer">00:00</span>
+        <button type="button" class="btn btn-outline btn-sm" id="theme-btn">Dark</button>
+        <button type="button" class="btn btn-outline btn-sm" id="notes-btn">Script (N)</button>
+        <button type="button" class="btn btn-outline btn-sm" id="fs-btn">Fullscreen (F)</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- RIGHT SPEAKER SCRIPT SIDEBAR (CROP LEFT PANE WHEN RECORDING) -->
+  <aside class="script-sidebar" id="script-sidebar">
+    <div class="script-head">
+      <div class="script-meta">
+        <strong id="script-slide-label">Slide 1 of 13</strong>
+        <span id="script-pace">Target: ~1.0 min (01:00 / 27:00)</span>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <button type="button" class="btn btn-outline btn-sm" id="font-dec" title="Smaller text">A-</button>
+        <button type="button" class="btn btn-outline btn-sm" id="font-inc" title="Larger text">A+</button>
+        <button type="button" class="btn btn-outline btn-sm" id="close-notes-btn" title="Hide sidebar (N)">Hide</button>
+      </div>
+    </div>
+    <div class="script-body" id="script-body"></div>
+    <div class="script-foot">
+      <span>Crop left pane for Zoom</span>
+      <span>Keys: Left / Right / N</span>
+    </div>
+  </aside>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    window.DEMO_RESUMES = {{ demo_resumes | tojson }};
+    window.EVAL_REPORT = {{ eval_report | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='present.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/
+artifacts/*.joblib
+artifacts/*.npz
+artifacts/*.parquet
+artifacts/*.csv
+!artifacts/ranking_eval_pairs.csv
+CareerMatch_Code_Submission.zip
+CareerMatch_Project_Report.pdf
+CareerMatch_Final_Presentation.pdf
+CareerMatch_Final_Presentation.pptx
+charts/07_app_explore_demo.png
+charts/08_app_resume_analysis.png
+charts/09_app_model_benchmarks.png

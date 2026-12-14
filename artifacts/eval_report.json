@@ -1,0 +1,1750 @@
+{
+  "classification": {
+    "best_model_name": "Linear SVM",
+    "models": {
+      "Naive Bayes": {
+        "best_params": {
+          "alpha": 0.1
+        },
+        "cv_macro_f1_mean": 0.4972,
+        "cv_macro_f1_std": 0.0115,
+        "val_macro_f1": 0.4691,
+        "test_accuracy": 0.6193,
+        "test_macro_f1": 0.5449,
+        "test_weighted_f1": 0.589,
+        "train_seconds": 0.014,
+        "infer_ms_per_resume": 0.0052
+      },
+      "Logistic Regression": {
+        "best_params": {
+          "C": 10.0,
+          "class_weight": "balanced"
+        },
+        "cv_macro_f1_mean": 0.6092,
+        "cv_macro_f1_std": 0.0091,
+        "val_macro_f1": 0.5804,
+        "test_accuracy": 0.7346,
+        "test_macro_f1": 0.7043,
+        "test_weighted_f1": 0.7218,
+        "train_seconds": 1.846,
+        "infer_ms_per_resume": 0.006
+      },
+      "Linear SVM": {
+        "best_params": {
+          "C": 2.0,
+          "class_weight": "balanced"
+        },
+        "cv_macro_f1_mean": 0.6385,
+        "cv_macro_f1_std": 0.0105,
+        "val_macro_f1": 0.6403,
+        "test_accuracy": 0.7373,
+        "test_macro_f1": 0.7094,
+        "test_weighted_f1": 0.7278,
+        "train_seconds": 1.906,
+        "infer_ms_per_resume": 0.0249
+      },
+      "Cosine k-NN": {
+        "best_params": {
+          "n_neighbors": 15,
+          "weights": "distance"
+        },
+        "cv_macro_f1_mean": 0.5244,
+        "cv_macro_f1_std": 0.0091,
+        "val_macro_f1": 0.5132,
+        "test_accuracy": 0.5684,
+        "test_macro_f1": 0.5317,
+        "test_weighted_f1": 0.5445,
+        "train_seconds": 0.009,
+        "infer_ms_per_resume": 0.1469
+      }
+    },
+    "classes": [
+      "ACCOUNTANT",
+      "ADVOCATE",
+      "AGRICULTURE",
+      "APPAREL",
+      "ARTS",
+      "AUTOMOBILE",
+      "AVIATION",
+      "BANKING",
+      "BPO",
+      "BUSINESS-DEVELOPMENT",
+      "CHEF",
+      "CONSTRUCTION",
+      "CONSULTANT",
+      "DESIGNER",
+      "DIGITAL-MEDIA",
+      "ENGINEERING",
+      "FINANCE",
+      "FITNESS",
+      "HEALTHCARE",
+      "HR",
+      "INFORMATION-TECHNOLOGY",
+      "PUBLIC-RELATIONS",
+      "SALES",
+      "TEACHER"
+    ],
+    "per_class_f1": {
+      "ACCOUNTANT": 0.75,
+      "ADVOCATE": 0.7222,
+      "AGRICULTURE": 0.625,
+      "APPAREL": 0.5385,
+      "ARTS": 0.4348,
+      "AUTOMOBILE": 0.5,
+      "AVIATION": 0.8889,
+      "BANKING": 0.8235,
+      "BPO": 0.5,
+      "BUSINESS-DEVELOPMENT": 0.75,
+      "CHEF": 0.7429,
+      "CONSTRUCTION": 0.8889,
+      "CONSULTANT": 0.56,
+      "DESIGNER": 0.8387,
+      "DIGITAL-MEDIA": 0.6923,
+      "ENGINEERING": 0.8108,
+      "FINANCE": 0.7647,
+      "FITNESS": 0.7692,
+      "HEALTHCARE": 0.5882,
+      "HR": 0.9143,
+      "INFORMATION-TECHNOLOGY": 0.8571,
+      "PUBLIC-RELATIONS": 0.7879,
+      "SALES": 0.5,
+      "TEACHER": 0.7778
+    },
+    "per_class_support": {
+      "ACCOUNTANT": 18,
+      "ADVOCATE": 18,
+      "AGRICULTURE": 9,
+      "APPAREL": 14,
+      "ARTS": 15,
+      "AUTOMOBILE": 5,
+      "AVIATION": 18,
+      "BANKING": 17,
+      "BPO": 3,
+      "BUSINESS-DEVELOPMENT": 18,
+      "CHEF": 18,
+      "CONSTRUCTION": 17,
+      "CONSULTANT": 18,
+      "DESIGNER": 16,
+      "DIGITAL-MEDIA": 14,
+      "ENGINEERING": 18,
+      "FINANCE": 18,
+      "FITNESS": 18,
+      "HEALTHCARE": 18,
+      "HR": 16,
+      "INFORMATION-TECHNOLOGY": 18,
+      "PUBLIC-RELATIONS": 16,
+      "SALES": 18,
+      "TEACHER": 15
+    },
+    "confusion_matrix": [
+      [
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        7,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        5,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        13,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14
+      ]
+    ],
+    "top_words_by_class": {
+      "ACCOUNTANT": [
+        "accountant",
+        "accounting",
+        "accountant summary",
+        "reconciliation",
+        "accountant company",
+        "ledger",
+        "experience accountant",
+        "financial statement"
+      ],
+      "ADVOCATE": [
+        "advocate",
+        "advocate summary",
+        "service advocate",
+        "child",
+        "advocate company",
+        "advocate professional",
+        "patient",
+        "health"
+      ],
+      "AGRICULTURE": [
+        "agriculture",
+        "agricultural",
+        "farmer",
+        "natural resource",
+        "grant",
+        "extension",
+        "soil",
+        "government"
+      ],
+      "APPAREL": [
+        "apparel",
+        "merchandising",
+        "fashion",
+        "store",
+        "stylist",
+        "merchandise",
+        "sale",
+        "warehouse"
+      ],
+      "ARTS": [
+        "art",
+        "art teacher",
+        "language art",
+        "martial art",
+        "martial",
+        "teacher",
+        "student",
+        "grade"
+      ],
+      "AUTOMOBILE": [
+        "automobile",
+        "inquiry",
+        "aaa",
+        "police",
+        "processed",
+        "auto",
+        "claim",
+        "account processed"
+      ],
+      "AVIATION": [
+        "aviation",
+        "aircraft",
+        "flight",
+        "navy",
+        "maintenance",
+        "logistics",
+        "repair",
+        "passenger"
+      ],
+      "BANKING": [
+        "banking",
+        "loan",
+        "bank",
+        "financial",
+        "teller",
+        "deposit",
+        "credit",
+        "branch"
+      ],
+      "BPO": [
+        "bpo",
+        "call center",
+        "call",
+        "metric",
+        "foreclosure",
+        "india",
+        "analyst",
+        "chennai"
+      ],
+      "BUSINESS-DEVELOPMENT": [
+        "business development",
+        "development manager",
+        "experience business",
+        "development",
+        "business",
+        "director business",
+        "sale",
+        "marketing"
+      ],
+      "CHEF": [
+        "chef",
+        "kitchen",
+        "food",
+        "culinary",
+        "menu",
+        "cooking",
+        "recipe",
+        "restaurant"
+      ],
+      "CONSTRUCTION": [
+        "construction",
+        "construction project",
+        "construction worker",
+        "concrete",
+        "contractor",
+        "construction manager",
+        "construction management",
+        "site"
+      ],
+      "CONSULTANT": [
+        "consultant",
+        "experience consultant",
+        "consultant summary",
+        "consulting",
+        "consultant professional",
+        "consultant current",
+        "consultant company",
+        "current consultant"
+      ],
+      "DESIGNER": [
+        "designer",
+        "designer company",
+        "design",
+        "designer summary",
+        "graphic designer",
+        "graphic",
+        "drawing",
+        "designing"
+      ],
+      "DIGITAL-MEDIA": [
+        "digital",
+        "medium",
+        "digital medium",
+        "social medium",
+        "video",
+        "content",
+        "social",
+        "digital marketing"
+      ],
+      "ENGINEERING": [
+        "engineering",
+        "engineering manager",
+        "engineer",
+        "experience engineering",
+        "engineering technician",
+        "engineering intern",
+        "electrical",
+        "manufacturing"
+      ],
+      "FINANCE": [
+        "finance",
+        "finance manager",
+        "experience finance",
+        "accounting",
+        "financial",
+        "director finance",
+        "finance director",
+        "forecasting"
+      ],
+      "FITNESS": [
+        "fitness",
+        "exercise",
+        "fitness instructor",
+        "instructor",
+        "club",
+        "personal trainer",
+        "gym",
+        "trainer"
+      ],
+      "HEALTHCARE": [
+        "healthcare",
+        "medical",
+        "patient",
+        "care",
+        "clinical",
+        "health",
+        "physician",
+        "hospital"
+      ],
+      "HR": [
+        "hr",
+        "human resource",
+        "human",
+        "experience hr",
+        "employee",
+        "employee relation",
+        "payroll",
+        "compensation"
+      ],
+      "INFORMATION-TECHNOLOGY": [
+        "information technology",
+        "technology",
+        "technology specialist",
+        "hardware",
+        "information",
+        "experience information",
+        "network",
+        "infrastructure"
+      ],
+      "PUBLIC-RELATIONS": [
+        "public relation",
+        "public",
+        "relation",
+        "press",
+        "press release",
+        "medium",
+        "event",
+        "pr"
+      ],
+      "SALES": [
+        "experience sale",
+        "sale",
+        "sale associate",
+        "sale summary",
+        "associate summary",
+        "current sale",
+        "sale company",
+        "merchandise"
+      ],
+      "TEACHER": [
+        "teacher",
+        "classroom",
+        "lesson",
+        "teaching",
+        "teacher summary",
+        "student",
+        "learning",
+        "teacher company"
+      ]
+    },
+    "positive_examples": [
+      {
+        "resume_id": "74522938",
+        "true_category": "CHEF",
+        "predicted_category": "CHEF",
+        "confidence": 0.884,
+        "skills_sample": [
+          "Budgeting & Forecasting",
+          "Culinary / Food Safety",
+          "Recruiting"
+        ],
+        "text_preview": "executive chef professional summary executive chef year experience cooking american mexican asian french seafood environment prior work prep cook line chef sou chef energetic culin"
+      },
+      {
+        "resume_id": "42487883",
+        "true_category": "ACCOUNTANT",
+        "predicted_category": "ACCOUNTANT",
+        "confidence": 0.862,
+        "skills_sample": [
+          "Accounting",
+          "Auditing",
+          "Budgeting & Forecasting",
+          "Customer Service",
+          "Excel",
+          "Financial Analysis"
+        ],
+        "text_preview": "accountant summary detail oriented efficient accountant excels managing multiple task fast paced environment proven track record meeting deadline streamlining process promoting pos"
+      },
+      {
+        "resume_id": "27974588",
+        "true_category": "FITNESS",
+        "predicted_category": "FITNESS",
+        "confidence": 0.86,
+        "skills_sample": [
+          "CPR / BLS",
+          "Fitness / Coaching"
+        ],
+        "text_preview": "group fitness instructor summary passion inspire class member get fit stay fit believe yoga key element fitness along strength cardio training lead long happy fulfilled life class "
+      },
+      {
+        "resume_id": "12786012",
+        "true_category": "HR",
+        "predicted_category": "HR",
+        "confidence": 0.856,
+        "skills_sample": [
+          "Communication",
+          "Compliance / Labor Law",
+          "Employee Relations",
+          "Excel",
+          "Fitness / Coaching",
+          "HRIS / Workday"
+        ],
+        "text_preview": "hr coordinator summary certified human resource professional extensive employee relation experience full range function well success simultaneously managing multiple project highli"
+      },
+      {
+        "resume_id": "27257013",
+        "true_category": "PUBLIC-RELATIONS",
+        "predicted_category": "PUBLIC-RELATIONS",
+        "confidence": 0.851,
+        "skills_sample": [
+          "Communication",
+          "Excel",
+          "Leadership",
+          "Microsoft Office",
+          "Public Relations",
+          "Social Media"
+        ],
+        "text_preview": "public relation communication manager professional summary public relation manager strategy execution result strategic result oriented licensed pr professional extensive experience"
+      }
+    ],
+    "negative_examples": [
+      {
+        "resume_id": "35579812",
+        "true_category": "HEALTHCARE",
+        "predicted_category": "CHEF",
+        "confidence": 0.837,
+        "skills_sample": [
+          "Budgeting & Forecasting",
+          "CPR / BLS",
+          "Communication",
+          "Construction Management",
+          "Culinary / Food Safety",
+          "Fitness / Coaching"
+        ],
+        "text_preview": "dining service coordinator professional summary worked fine dining hotel half career also experience hospitalsetting elderly care field last year menu creativity work smallbudget l"
+      },
+      {
+        "resume_id": "78229715",
+        "true_category": "FINANCE",
+        "predicted_category": "ACCOUNTANT",
+        "confidence": 0.83,
+        "skills_sample": [
+          "Accounting",
+          "Auditing",
+          "Budgeting & Forecasting",
+          "Communication",
+          "Excel",
+          "Payroll"
+        ],
+        "text_preview": "avp finance summary accounting professional extensive experience financial managerial accounting practice procedure detail oriented strong organizational skill diligent hardworking"
+      },
+      {
+        "resume_id": "14413257",
+        "true_category": "APPAREL",
+        "predicted_category": "DESIGNER",
+        "confidence": 0.788,
+        "skills_sample": [
+          "Adobe Creative Suite",
+          "Communication",
+          "Excel",
+          "HTML/CSS",
+          "Microsoft Office",
+          "Statistics"
+        ],
+        "text_preview": "owner senior graphic designer ux designer app developer linkslinkslinkslinkslinks dlinkslinkslinkslinkslinkslinks linkslinkslinkslinks professional summary multi talented job title"
+      },
+      {
+        "resume_id": "15636923",
+        "true_category": "HEALTHCARE",
+        "predicted_category": "FITNESS",
+        "confidence": 0.787,
+        "skills_sample": [
+          "Business Development",
+          "CPR / BLS",
+          "Communication",
+          "Customer Service",
+          "Fitness / Coaching",
+          "Leadership"
+        ],
+        "text_preview": "certified personal trainer professional summary certified personal trainer 4+ year experience formal training business development leadership health fitness extensive sale customer"
+      },
+      {
+        "resume_id": "13072019",
+        "true_category": "ACCOUNTANT",
+        "predicted_category": "CONSTRUCTION",
+        "confidence": 0.78,
+        "skills_sample": [
+          "Accounting",
+          "Construction Management",
+          "Microsoft Office",
+          "Payroll",
+          "Project Management",
+          "SAP"
+        ],
+        "text_preview": "project accountant career focus dedicated focused professional excels prioritizing completing multiple task simultaneously following achieve project goal seeking role increased res"
+      }
+    ]
+  },
+  "ranking": {
+    "indexed_jobs": 107636,
+    "eval_resume_count": 48,
+    "pure_cosine_precision_at_5": 0.4042,
+    "hybrid_precision_at_5": 0.4792,
+    "pure_cosine_mrr_at_5": 0.4885,
+    "hybrid_mrr_at_5": 0.6229,
+    "median_query_latency_ms": 126.7,
+    "index_build_seconds": 101.2,
+    "positive_ranking_examples": [
+      {
+        "resume_id": "22465498",
+        "true_category": "ACCOUNTANT",
+        "precision_at_5_cosine": 0.6,
+        "precision_at_5_hybrid": 1.0,
+        "top_matches": [
+          {
+            "title": "Senior Staff Accountant",
+            "company": "Tandym Group",
+            "industry": "Accounting",
+            "match_score": 57.2,
+            "cosine_raw": 0.209,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Staff Accountant",
+            "company": "Miramont Behavioral Health",
+            "industry": "Hospitals and Health Care",
+            "match_score": 56.7,
+            "cosine_raw": 0.205,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Staff Accountant - Part Time",
+            "company": "Cincinnati Works",
+            "industry": "Civic and Social Organizations",
+            "match_score": 55.1,
+            "cosine_raw": 0.21,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting",
+              "Auditing",
+              "Budgeting & Forecasting",
+              "Payroll"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Accountant",
+            "company": "HB Staffing",
+            "industry": "Staffing and Recruiting",
+            "match_score": 54.6,
+            "cosine_raw": 0.226,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting",
+              "Auditing",
+              "Budgeting & Forecasting"
+            ],
+            "missing_skills": [
+              "GAAP"
+            ]
+          },
+          {
+            "title": "Staff Accountant",
+            "company": "Turn2Partners",
+            "industry": "Accounting",
+            "match_score": 54.3,
+            "cosine_raw": 0.189,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          }
+        ]
+      },
+      {
+        "resume_id": "30361788",
+        "true_category": "ACCOUNTANT",
+        "precision_at_5_cosine": 0.8,
+        "precision_at_5_hybrid": 1.0,
+        "top_matches": [
+          {
+            "title": "Senior Staff Accountant",
+            "company": "Tandym Group",
+            "industry": "Accounting",
+            "match_score": 67.9,
+            "cosine_raw": 0.261,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Staff Accountant",
+            "company": "Fuse3 Solutions",
+            "industry": "Staffing and Recruiting",
+            "match_score": 66.3,
+            "cosine_raw": 0.249,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Staff Accountant",
+            "company": "Fuse3 Solutions",
+            "industry": "Staffing and Recruiting",
+            "match_score": 66.3,
+            "cosine_raw": 0.249,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Staff Accountant",
+            "company": "Miramont Behavioral Health",
+            "industry": "Hospitals and Health Care",
+            "match_score": 64.4,
+            "cosine_raw": 0.236,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Staff Accountant",
+            "company": "Social Capital Resources",
+            "industry": "Financial Services",
+            "match_score": 64.1,
+            "cosine_raw": 0.234,
+            "relevant": true,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          }
+        ]
+      },
+      {
+        "resume_id": "12192507",
+        "true_category": "AVIATION",
+        "precision_at_5_cosine": 1.0,
+        "precision_at_5_hybrid": 1.0,
+        "top_matches": [
+          {
+            "title": "Flight Instructor",
+            "company": "Splendid Aviation",
+            "industry": "General",
+            "match_score": 62.6,
+            "cosine_raw": 0.21,
+            "relevant": true,
+            "matched_skills": [
+              "Aviation / Maintenance",
+              "Communication"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "ABX Dispatcher/Flight Operations Officer",
+            "company": "ABX Air, Inc.",
+            "industry": "Airlines and Aviation",
+            "match_score": 57.9,
+            "cosine_raw": 0.177,
+            "relevant": true,
+            "matched_skills": [
+              "Aviation / Maintenance"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "XU - Cabin Appearance Agent",
+            "company": "GAT Airline Ground Support",
+            "industry": "Airlines and Aviation",
+            "match_score": 56.1,
+            "cosine_raw": 0.164,
+            "relevant": true,
+            "matched_skills": [
+              "Aviation / Maintenance"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Principal, Pilot",
+            "company": "L3Harris Technologies",
+            "industry": "Defense and Space Manufacturing",
+            "match_score": 55.2,
+            "cosine_raw": 0.158,
+            "relevant": true,
+            "matched_skills": [
+              "Aviation / Maintenance"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "DL - Cargo Agent",
+            "company": "GAT Airline Ground Support",
+            "industry": "Airlines and Aviation",
+            "match_score": 54.8,
+            "cosine_raw": 0.156,
+            "relevant": true,
+            "matched_skills": [
+              "Aviation / Maintenance"
+            ],
+            "missing_skills": []
+          }
+        ]
+      },
+      {
+        "resume_id": "74522938",
+        "true_category": "CHEF",
+        "precision_at_5_cosine": 1.0,
+        "precision_at_5_hybrid": 1.0,
+        "top_matches": [
+          {
+            "title": "Sous Chef",
+            "company": "DO & CO AG",
+            "industry": "Hospitality",
+            "match_score": 79.7,
+            "cosine_raw": 0.322,
+            "relevant": true,
+            "matched_skills": [
+              "Culinary / Food Safety"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Banquet Sous Chef",
+            "company": "EOS Hospitality",
+            "industry": "Hospitality",
+            "match_score": 76.3,
+            "cosine_raw": 0.298,
+            "relevant": true,
+            "matched_skills": [
+              "Culinary / Food Safety"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Executive Chef",
+            "company": "HI Hospitality Group",
+            "industry": "Hospitality",
+            "match_score": 74.8,
+            "cosine_raw": 0.288,
+            "relevant": true,
+            "matched_skills": [
+              "Culinary / Food Safety"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "SOUS CHEF - ASIAN CUISINE",
+            "company": "Hard Rock Casino Rockford",
+            "industry": "Gambling Facilities and Casinos",
+            "match_score": 74.3,
+            "cosine_raw": 0.284,
+            "relevant": true,
+            "matched_skills": [
+              "Budgeting & Forecasting",
+              "Culinary / Food Safety"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Sous Chef",
+            "company": "Lafayette Hospitality",
+            "industry": "Restaurants",
+            "match_score": 73.8,
+            "cosine_raw": 0.281,
+            "relevant": true,
+            "matched_skills": [
+              "Culinary / Food Safety"
+            ],
+            "missing_skills": []
+          }
+        ]
+      }
+    ],
+    "negative_ranking_examples": [
+      {
+        "resume_id": "42164460",
+        "true_category": "ADVOCATE",
+        "precision_at_5_cosine": 0.0,
+        "precision_at_5_hybrid": 0.0,
+        "top_matches": [
+          {
+            "title": "Customer Service Representative",
+            "company": "HomeServices Insurance",
+            "industry": "Insurance",
+            "match_score": 54.9,
+            "cosine_raw": 0.203,
+            "relevant": false,
+            "matched_skills": [
+              "Communication",
+              "Customer Service",
+              "Risk Management"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Personal Lines Assistant Account Manager",
+            "company": "CPS, Inc.",
+            "industry": "Staffing and Recruiting",
+            "match_score": 54.0,
+            "cosine_raw": 0.234,
+            "relevant": false,
+            "matched_skills": [
+              "Account Management"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Personal Lines Insurance Account Executive",
+            "company": "Prime Coverage Corp.",
+            "industry": "Insurance",
+            "match_score": 53.3,
+            "cosine_raw": 0.229,
+            "relevant": false,
+            "matched_skills": [
+              "Communication",
+              "Customer Service"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Personal Lines Account Manager - GDW",
+            "company": "Correll Insurance Group",
+            "industry": "Insurance",
+            "match_score": 51.7,
+            "cosine_raw": 0.181,
+            "relevant": false,
+            "matched_skills": [
+              "Customer Service",
+              "Risk Management"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Personal Lines Client Service Associate",
+            "company": "The Jonus Group",
+            "industry": "Banking, Financial Services, Insurance",
+            "match_score": 51.4,
+            "cosine_raw": 0.216,
+            "relevant": false,
+            "matched_skills": [
+              "Account Management",
+              "Customer Service"
+            ],
+            "missing_skills": []
+          }
+        ]
+      },
+      {
+        "resume_id": "17640785",
+        "true_category": "AGRICULTURE",
+        "precision_at_5_cosine": 0.0,
+        "precision_at_5_hybrid": 0.0,
+        "top_matches": [
+          {
+            "title": "Assistant Vice President, Veterans Programs ",
+            "company": "University of Maryland Global Campus",
+            "industry": "Military and International Affairs",
+            "match_score": 51.8,
+            "cosine_raw": 0.183,
+            "relevant": false,
+            "matched_skills": [
+              "Excel",
+              "Leadership",
+              "Microsoft Office",
+              "Recruiting"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Director of Master\u2019s Student Services",
+            "company": "George Mason University",
+            "industry": "Higher Education",
+            "match_score": 44.9,
+            "cosine_raw": 0.135,
+            "relevant": false,
+            "matched_skills": [
+              "Communication",
+              "Leadership"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Research Specialist - Natural Sciences- Shimamura Lab",
+            "company": "University of Illinois Chicago",
+            "industry": "Higher Education",
+            "match_score": 44.8,
+            "cosine_raw": 0.135,
+            "relevant": false,
+            "matched_skills": [
+              "Pharmacy / Lab"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Computing Librarian",
+            "company": "George Mason University",
+            "industry": "Higher Education",
+            "match_score": 44.5,
+            "cosine_raw": 0.132,
+            "relevant": false,
+            "matched_skills": [
+              "Communication"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Senior Assistant Dean of Development - University of the Pacific",
+            "company": "Another Source",
+            "industry": "Higher Education",
+            "match_score": 43.0,
+            "cosine_raw": 0.137,
+            "relevant": false,
+            "matched_skills": [
+              "Communication",
+              "Leadership",
+              "Recruiting"
+            ],
+            "missing_skills": []
+          }
+        ]
+      },
+      {
+        "resume_id": "25543217",
+        "true_category": "APPAREL",
+        "precision_at_5_cosine": 0.0,
+        "precision_at_5_hybrid": 0.0,
+        "top_matches": [
+          {
+            "title": "Senior Director of Real Estate Finance",
+            "company": "The Mom Project",
+            "industry": "Technology, Information and Internet",
+            "match_score": 50.9,
+            "cosine_raw": 0.209,
+            "relevant": false,
+            "matched_skills": [
+              "Accounting",
+              "Banking & Lending",
+              "Payroll",
+              "Tax Preparation"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Senior Consultant",
+            "company": "Profectus",
+            "industry": "Business Consulting and Services",
+            "match_score": 50.1,
+            "cosine_raw": 0.185,
+            "relevant": false,
+            "matched_skills": [
+              "Accounting",
+              "QuickBooks"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "AP/AR Specialist",
+            "company": "Abacus Group, LLC",
+            "industry": "Real Estate",
+            "match_score": 49.7,
+            "cosine_raw": 0.182,
+            "relevant": false,
+            "matched_skills": [
+              "Accounting"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Bookkeeper/Accountant",
+            "company": "Elite Placement Group, LLC",
+            "industry": "Engineering Services, Staffing and Recruiting",
+            "match_score": 47.5,
+            "cosine_raw": 0.167,
+            "relevant": false,
+            "matched_skills": [
+              "Accounting",
+              "Microsoft Office",
+              "Payroll",
+              "QuickBooks"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Bookkeeper",
+            "company": "De Novo HRConsulting",
+            "industry": "Human Resources",
+            "match_score": 47.3,
+            "cosine_raw": 0.166,
+            "relevant": false,
+            "matched_skills": [
+              "Accounting",
+              "Customer Service",
+              "Payroll",
+              "QuickBooks",
+              "Tax Preparation"
+            ],
+            "missing_skills": []
+          }
+        ]
+      },
+      {
+        "resume_id": "91515108",
+        "true_category": "AUTOMOBILE",
+        "precision_at_5_cosine": 0.0,
+        "precision_at_5_hybrid": 0.0,
+        "top_matches": [
+          {
+            "title": "Customer Service Representative",
+            "company": "HomeServices Insurance",
+            "industry": "Insurance",
+            "match_score": 42.9,
+            "cosine_raw": 0.13,
+            "relevant": false,
+            "matched_skills": [
+              "Communication",
+              "Customer Service",
+              "Risk Management"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Call Center Supervisor - Hotel Reservations",
+            "company": "Golden Nugget Las Vegas",
+            "industry": "Hospitality",
+            "match_score": 42.4,
+            "cosine_raw": 0.143,
+            "relevant": false,
+            "matched_skills": [
+              "Communication",
+              "Customer Service",
+              "Leadership"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Supervisor, Residential Retention (Sardis Rd)",
+            "company": "Spectrum",
+            "industry": "Telecommunications",
+            "match_score": 42.2,
+            "cosine_raw": 0.125,
+            "relevant": false,
+            "matched_skills": [
+              "Communication",
+              "Customer Service"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Senior Claims Consultant",
+            "company": "Vertisystem",
+            "industry": "Business Consulting and Services",
+            "match_score": 42.0,
+            "cosine_raw": 0.139,
+            "relevant": false,
+            "matched_skills": [
+              "Communication"
+            ],
+            "missing_skills": []
+          },
+          {
+            "title": "Senior Product Manager - Specialty Risk",
+            "company": "Orion180",
+            "industry": "Insurance",
+            "match_score": 41.9,
+            "cosine_raw": 0.124,
+            "relevant": false,
+            "matched_skills": [
+              "Communication",
+              "Risk Management"
+            ],
+            "missing_skills": []
+          }
+        ]
+      }
+    ]
+  }
+}
